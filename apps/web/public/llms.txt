@@ -1,0 +1,62 @@
+# Imgcli
+
+> Premium Visual Assets for AI Agents — create images, motion graphics, and videos with your AI agent (`@imgcli/cli`, command `imgcli`). Zero-headless-browser Satori + sharp local image recipes, spring-physics MP4/WebM/GIF/animated WebP motion graphics with Remotion TSX export, BYOK palette-locked AI editorial art, commercial stock photos, favicons, and CI broken-ref audits.
+
+- Website: https://imgcli.com
+- Motion Graphics & Video Templates: https://imgcli.com/motion
+- Visual Image Recipes: https://imgcli.com/recipes
+- CLI Guides: https://imgcli.com/guides
+- Sitemap: https://imgcli.com/sitemap.xml
+- Repository: https://github.com/imgcli/imgcli
+- npm Package: https://www.npmjs.com/package/@imgcli/cli
+- License: MIT
+
+## Motion Graphics & Video Templates (`imgcli motion`)
+
+- [motion-launch](https://imgcli.com/motion/motion-launch): Kinetic Product Launch Reveal (1280×720 MP4/WebM/GIF/WebP + Remotion TSX)
+- [motion-terminal](https://imgcli.com/motion/motion-terminal): Animated Terminal Typing Demo (1280×720 MP4/WebM/GIF/WebP + Remotion TSX)
+- [motion-metrics](https://imgcli.com/motion/motion-metrics): Animated KPI Bento Counter (1280×720 MP4/WebM/GIF/WebP + Remotion TSX)
+- [motion-changelog](https://imgcli.com/motion/motion-changelog): Release Changelog Kinetic Video (1280×720 MP4/WebM/GIF/WebP + Remotion TSX)
+- [motion-browser](https://imgcli.com/motion/motion-browser): Animated Browser Screenshot Reveal (1280×720 MP4/WebM/GIF/WebP + Remotion TSX)
+
+## Engineering Guides
+
+- [Create Programmatic Motion Graphics & Remotion Components from the CLI](https://imgcli.com/guides/motion-graphics-cli-remotion): Spring-physics HD videos in ~2s + `--export-remotion`.
+- [Generate Open Graph Images from the CLI Without Puppeteer](https://imgcli.com/guides/og-image-cli): Render 1200×630 OG cards in ~180ms with Satori + sharp.
+- [Browser Screenshot Mockups & Before/After Cards in the Terminal](https://imgcli.com/guides/screenshot-mockup-cli): Automate `shot-browser` and `shot-compare` frames.
+- [Generate a 7-File Favicon Suite & Web App Manifest via CLI](https://imgcli.com/guides/favicon-generator-cli): Offline `favicon.ico`, Apple Touch, and PWA maskable icons.
+- [Batch Optimize WebP & AVIF Under a KB Budget & Audit Broken Refs](https://imgcli.com/guides/webp-avif-cli-budget): Enforce `--max-kb`, `--flatten`, and `prep audit --check-refs` in CI.
+- [Deterministic Image Workflows for Claude Code, Codex, and Cursor](https://imgcli.com/guides/ai-coding-agent-images): Wire `SKILL.md` and JSON CLI outputs for AI coding agents.
+
+## Visual Image Recipes (`imgcli make`)
+
+- [shot-browser](https://imgcli.com/recipes/shot-browser): Studio Browser Mockup (1600×1000, local 0-key)
+- [shot-compare](https://imgcli.com/recipes/shot-compare): Before / After Comparison Card (1600×1000, local 0-key)
+- [og-ambient](https://imgcli.com/recipes/og-ambient): Ambient Dark Glass OG Card (1200×630, local 0-key)
+- [og-editorial](https://imgcli.com/recipes/og-editorial): Swiss Editorial Paper OG Card (1200×630, local 0-key)
+- [og-terminal](https://imgcli.com/recipes/og-terminal): Developer Terminal OG Card (1200×630, local 0-key)
+- [og-bento](https://imgcli.com/recipes/og-bento): Metric Bento Grid OG Card (1200×630, local 0-key)
+- [og-minimal](https://imgcli.com/recipes/og-minimal): Monochrome Typographic OG Card (1200×630, local 0-key)
+- [banner-repo](https://imgcli.com/recipes/banner-repo): GitHub Repository Social Banner (1280×640, local 0-key)
+- [card-changelog](https://imgcli.com/recipes/card-changelog): Release Changelog Social Card (1200×675, local 0-key)
+- [card-quote](https://imgcli.com/recipes/card-quote): Editorial Pull-Quote Card (1200×675, local 0-key)
+- [art-warm-ink](https://imgcli.com/recipes/art-warm-ink): Warm Paper & Black Ink Editorial Art (1024×1024, BYOK + 3-color flatten)
+- [art-isometric-tech](https://imgcli.com/recipes/art-isometric-tech): Isometric Technical Architecture Art (1280×720, BYOK + vector overlay)
+- [art-clay-object](https://imgcli.com/recipes/art-clay-object): Matte Tactile 3D Cutout Object (1024×1024, BYOK + transparent cutout)
+- [art-cutaway-diagram](https://imgcli.com/recipes/art-cutaway-diagram): Layered Paper-Cut Explainer (1280×720, BYOK + vector overlay)
+
+## Documentation
+
+- [Overview & Setup](https://imgcli.com/docs)
+- [imgcli motion & motions](https://imgcli.com/docs/motion)
+- [imgcli make & recipes](https://imgcli.com/docs/make)
+- [imgcli stock](https://imgcli.com/docs/stock)
+- [imgcli gen](https://imgcli.com/docs/gen)
+- [imgcli prep](https://imgcli.com/docs/prep)
+- [AI Agents & SKILL.md](https://imgcli.com/docs/agents)
+
+## Machine-Readable Resources
+
+- [Complete Single-File CLI Manual](https://imgcli.com/llms-full.txt)
+- [imgcli.json JSON Schema](https://imgcli.com/schema/imgcli.json)
+- [Agent Skill Source](https://raw.githubusercontent.com/imgcli/imgcli/main/skills/imgcli/SKILL.md)

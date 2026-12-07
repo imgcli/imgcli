@@ -1,0 +1,203 @@
+---
+import type { GalleryRecipe } from "../data/recipes";
+
+interface Props {
+  recipes: GalleryRecipe[];
+  showFilters?: boolean;
+  layout?: "grid" | "bento";
+  idPrefix?: string;
+}
+
+const { recipes, showFilters = true, layout = "grid", idPrefix = "gallery" } = Astro.props;
+
+const counts = {
+  all: recipes.length,
+  og: recipes.filter((r) => r.category === "og").length,
+  mockup: recipes.filter((r) => r.category === "mockup").length,
+  banner: recipes.filter((r) => r.category === "banner").length,
+  card: recipes.filter((r) => r.category === "card").length,
+  art: recipes.filter((r) => r.category === "art").length,
+};
+
+const filters = [
+  { key: "all", label: "All", count: counts.all },
+  { key: "og", label: "OG Cards", count: counts.og },
+  { key: "mockup", label: "Mockups", count: counts.mockup },
+  { key: "banner", label: "Banners", count: counts.banner },
+  { key: "card", label: "Cards", count: counts.card },
+  { key: "art", label: "AI Art", count: counts.art },
+].filter((f) => f.key === "all" || f.count > 0);
+---
+
+{
+  showFilters && (
+    <div class="filter-bar" role="group" aria-label="Filter visual recipes" data-filter-group={idPrefix}>
+      {filters.map((f, idx) => (
+        <button
+          type="button"
+          class="filter-btn"
+          data-filter={f.key}
+          aria-pressed={idx === 0 ? "true" : "false"}
+        >
+          <span>{f.label}</span>
+          <span class="filter-count">{f.count}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+<div
+  class:list={["gallery-grid", layout === "bento" && "gallery-grid--bento"]}
+  data-gallery-grid={idPrefix}
+>
+  {
+    recipes.map((item) => (
+      <article class="recipe-tile" data-category={item.category}>
+        <button
+          type="button"
+          class="tile-trigger"
+          data-inspect-recipe={JSON.stringify({
+            id: item.id,
+            name: item.name,
+            mode: item.mode === "local" ? "local · 0-key" : "ai · BYOK",
+            dimensions: item.dimensions,
+            image: item.image,
+            alt: item.alt,
+            summary: item.summary,
+            command: item.command,
+          })}
+          aria-label={`Inspect ${item.name} (${item.id})`}
+        >
+          <img
+            src={item.image}
+            alt={item.alt}
+            width={item.width}
+            height={item.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="tile-inspect-pill" aria-hidden="true">Inspect ↗</span>
+        </button>
+
+        <div class="tile-footer">
+          <div class="tile-meta">
+            <a href={`/recipes/${item.id}`} class="tile-title-link">{item.name}</a>
+            <div class="tile-sub">
+              {item.id} · {item.dimensions} · {item.mode === "local" ? "0-key" : "BYOK"}
+            </div>
+          </div>
+          <button
+            type="button"
+            class="tile-copy-btn"
+            data-copy={item.command}
+            data-copy-label="Copy CLI"
+            aria-label={`Copy ${item.id} command`}
+          >
+            Copy CLI
+          </button>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<dialog class="recipe-dialog" id={`recipe-dialog-${idPrefix}`} aria-labelledby={`dialog-title-${idPrefix}`}>
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <div class="dialog-head-meta">
+        <h3 class="dialog-title" id={`dialog-title-${idPrefix}`} data-d-name></h3>
+        <span class="badge-pill" data-d-id></span>
+        <span class="badge-pill" data-d-mode></span>
+        <span class="badge-pill" data-d-dim></span>
+      </div>
+      <button type="button" class="dialog-close" data-d-close aria-label="Close recipe inspector">×</button>
+    </div>
+    <div class="dialog-media">
+      <img src="" alt="" data-d-img />
+    </div>
+    <div class="dialog-body">
+      <p class="dialog-summary" data-d-summary></p>
+      <div class="dialog-cmd-box">
+        <code data-d-cmd></code>
+        <button type="button" class="dock-copy-btn" data-copy="" data-copy-label="Copy" data-d-copy>
+          Copy
+        </button>
+      </div>
+      <div class="dialog-actions">
+        <span>Run <code>imgcli recipes info &lt;id&gt;</code> locally for every flag.</span>
+        <a href="/docs/make" class="text-link" data-d-link>Recipe details &amp; flags →</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline define:vars={{ idPrefix }}>
+  (() => {
+    const bar = document.querySelector(`[data-filter-group="${idPrefix}"]`);
+    const grid = document.querySelector(`[data-gallery-grid="${idPrefix}"]`);
+    const dialog = document.getElementById(`recipe-dialog-${idPrefix}`);
+
+    if (bar && grid) {
+      bar.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-filter]");
+        if (!btn) return;
+        const selected = btn.getAttribute("data-filter");
+        bar.querySelectorAll("[data-filter]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        grid.querySelectorAll("[data-category]").forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          card.hidden = selected !== "all" && cat !== selected;
+        });
+      });
+    }
+
+    if (grid && dialog && typeof dialog.showModal === "function") {
+      const nameEl = dialog.querySelector("[data-d-name]");
+      const idEl = dialog.querySelector("[data-d-id]");
+      const modeEl = dialog.querySelector("[data-d-mode]");
+      const dimEl = dialog.querySelector("[data-d-dim]");
+      const imgEl = dialog.querySelector("[data-d-img]");
+      const summaryEl = dialog.querySelector("[data-d-summary]");
+      const cmdEl = dialog.querySelector("[data-d-cmd]");
+      const copyBtn = dialog.querySelector("[data-d-copy]");
+      const detailLink = dialog.querySelector("[data-d-link]");
+      const closeBtn = dialog.querySelector("[data-d-close]");
+
+      grid.addEventListener("click", (event) => {
+        const trigger = event.target.closest("[data-inspect-recipe]");
+        if (!trigger) return;
+        try {
+          const data = JSON.parse(trigger.getAttribute("data-inspect-recipe") || "{}");
+          if (nameEl) nameEl.textContent = data.name || "";
+          if (idEl) idEl.textContent = data.id || "";
+          if (modeEl) modeEl.textContent = data.mode || "";
+          if (dimEl) dimEl.textContent = data.dimensions || "";
+          if (imgEl) {
+            imgEl.setAttribute("src", data.image || "");
+            imgEl.setAttribute("alt", data.alt || "");
+          }
+          if (summaryEl) summaryEl.textContent = data.summary || "";
+          if (cmdEl) cmdEl.textContent = data.command || "";
+          if (detailLink && data.id) {
+            detailLink.setAttribute("href", `/recipes/${data.id}`);
+          }
+          if (copyBtn) {
+            copyBtn.setAttribute("data-copy", data.command || "");
+            copyBtn.textContent = "Copy";
+            copyBtn.removeAttribute("data-copied");
+          }
+          dialog.showModal();
+        } catch {
+          // ignore malformed payload
+        }
+      });
+
+      closeBtn?.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    }
+  })();
+</script>

@@ -1,0 +1,111 @@
+---
+import CodeBlock from "../../components/CodeBlock.astro";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+
+const examples = `# Search commercial stock photos (returns provider-prefixed IDs)
+imgcli stock search "minimal workspace" --orientation landscape --limit 10
+
+# Download, crop, compress, and upsert ATTRIBUTIONS.md in one step
+imgcli stock get "minimal workspace" \\
+  -o public/images/hero.webp \\
+  --aspect 16:9 --width 1600 --max-kb 180
+
+# Fetch a specific photo by provider-prefixed ID
+imgcli stock get --id openverse:<uuid> -o public/images/hero.webp --aspect 16:9`;
+---
+
+<DocsLayout
+  title="imgcli stock — Commercial Stock Photo CLI Reference — Imgcli"
+  description="Download verified commercial stock photos from Openverse (zero-key), Pexels, and Unsplash with top-5 failover, optimization, and ATTRIBUTIONS.md."
+  canonicalPath="/docs/stock"
+>
+  <h1><code>imgcli stock</code></h1>
+  <p class="lead">
+    Fetch verified commercial photography directly to local optimized files with automatic failover and attribution tracking.
+  </p>
+
+  <CodeBlock title="examples" code={examples} />
+
+  <h2>Provider Selection &amp; Licensing</h2>
+  <p>
+    Auto-selection priority: <code>--provider</code> → <code>PEXELS_API_KEY</code> → <code>UNSPLASH_ACCESS_KEY</code> → <code>openverse</code>.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Provider</th>
+          <th>Auth</th>
+          <th>Commercial &amp; Compliance Behavior</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>openverse</code></td>
+          <td>None (zero-key)</td>
+          <td>
+            Enforces <code>license_type=commercial,modification</code>, <code>mature=false</code>, <code>filter_dead=true</code>,{" "}
+            <code>category=photograph</code>, and reranks modern photography sources above scans.
+          </td>
+        </tr>
+        <tr>
+          <td><code>pexels</code></td>
+          <td><code>PEXELS_API_KEY</code></td>
+          <td>Uses bare <code>Authorization: &lt;key&gt;</code> header, checks rate-limit headers, and records photographer credit.</td>
+        </tr>
+        <tr>
+          <td><code>unsplash</code></td>
+          <td><code>UNSPLASH_ACCESS_KEY</code></td>
+          <td>
+            Uses <code>Client-ID</code> auth, maps <code>square</code> → <code>squarish</code>, pings{" "}
+            <code>links.download_location</code> with credentials, and appends UTM referral params.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Failover &amp; Verification</h2>
+  <p>
+    In keyword mode, <code>stock get</code> issues a single search request and tries up to 5 candidates starting at{" "}
+    <code>--pick</code> (default <code>1</code>). Each candidate is fetched with a 15 s timeout, 30 MB stream cap, SSRF redirect validation, HTML rejection,
+    and full <code>sharp</code> decode verification before passing through <code>prep</code>.
+  </p>
+  <p>
+    Exact ID fetches require an explicit prefix (<code>openverse:</code>, <code>pexels:</code>, or <code>unsplash:</code>);
+    bare strings are always treated as search queries.
+  </p>
+
+  <h2>Options (<code>stock search</code> &amp; <code>stock get</code>)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Flag</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>--limit &lt;1-20&gt;</code></td><td><code>stock search</code> only: maximum results to return (default <code>10</code>).</td></tr>
+        <tr><td><code>--id &lt;provider:id&gt;</code></td><td><code>stock get</code>: fetch an exact item returned by <code>stock search</code>.</td></tr>
+        <tr><td><code>-o, --output &lt;path&gt;</code></td><td>Destination file path (bare filename lands in <code>imgcli.json</code> <code>outDir</code>).</td></tr>
+        <tr><td><code>--provider &lt;name&gt;</code></td><td><code>openverse</code>, <code>pexels</code>, or <code>unsplash</code>.</td></tr>
+        <tr><td><code>--orientation &lt;mode&gt;</code></td><td><code>landscape</code>, <code>portrait</code>, or <code>square</code>.</td></tr>
+        <tr><td><code>--min-width &lt;px&gt;</code></td><td>Minimum source width in pixels (default <code>800</code>).</td></tr>
+        <tr><td><code>--pick &lt;n&gt;</code></td><td>1-based candidate index to start downloading from (default <code>1</code>).</td></tr>
+        <tr><td><code>--aspect &lt;W:H&gt;</code></td><td>Smart attention crop to exact aspect ratio (e.g. <code>16:9</code>).</td></tr>
+        <tr><td><code>--width</code>, <code>--height</code></td><td>Target resize dimensions in pixels.</td></tr>
+        <tr><td><code>--format</code>, <code>--quality</code>, <code>--max-kb</code></td><td>Output format (<code>webp|avif|png|jpeg</code>), quality, and KB budget.</td></tr>
+        <tr><td><code>--no-blur</code></td><td>Omit <code>blurDataURL</code> from JSON output.</td></tr>
+        <tr><td><code>--attributions &lt;path&gt;</code> / <code>--no-attributions</code></td><td>Override attribution file path or skip writing <code>ATTRIBUTIONS.md</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Idempotent <code>ATTRIBUTIONS.md</code></h2>
+  <p>
+    Non-CC0/PDM images upsert a single row keyed by normalized output path inside{" "}
+    <code>&lt;!-- imgcli:attributions:start --&gt;</code> / <code>&lt;!-- imgcli:attributions:end --&gt;</code>.
+    Re-running <code>stock get</code> for the same path updates the existing row without duplicating entries or touching hand-written notes outside the markers.
+  </p>
+</DocsLayout>

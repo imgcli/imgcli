@@ -1,0 +1,137 @@
+---
+import CodeBlock from "../components/CodeBlock.astro";
+import DocsLayout from "../layouts/DocsLayout.astro";
+
+const installCmd = `npm install -g @imgcli/cli
+# or run without installing globally
+npx @imgcli/cli config doctor`;
+
+const projectConfigExample = `{
+  "$schema": "https://imgcli.com/schema/imgcli.json",
+  "style": "editorial-minimal",
+  "palette": ["#09090b", "#7c3aed", "#f4f4f5"],
+  "outDir": "public/images",
+  "format": "webp",
+  "maxKb": 200
+}`;
+
+const envExample = `# Optional photography upgrades (Openverse works with zero keys)
+PEXELS_API_KEY=...
+UNSPLASH_ACCESS_KEY=...
+# UNSPLASH_APP_NAME=imgcli
+
+# Optional AI image generation (pick any one)
+OPENAI_API_KEY=...
+GEMINI_API_KEY=...           # or GOOGLE_API_KEY
+OPENROUTER_API_KEY=...
+
+# Optional custom proxy / gateway base URLs & config directory
+# OPENAI_BASE_URL=...        GEMINI_BASE_URL=...      OPENROUTER_BASE_URL=...
+# PEXELS_BASE_URL=...        UNSPLASH_BASE_URL=...    OPENVERSE_BASE_URL=...
+# IMGCLI_CONFIG_DIR=...      XDG_CONFIG_HOME=...`;
+---
+
+<DocsLayout
+  title="@imgcli/cli Docs — Install, BYOK Config & JSON Contract — Imgcli"
+  description="Install @imgcli/cli, configure BYOK provider keys and imgcli.json, and understand Imgcli's TTY-aware JSON envelopes and exit codes."
+  canonicalPath="/docs"
+>
+  <h1>Documentation</h1>
+  <p class="lead">
+    Install <code>@imgcli/cli</code>, verify your environment, and understand the Agent-first JSON and exit-code contract.
+  </p>
+
+  <h2>Installation &amp; Global Flags</h2>
+  <p>
+    Requires Node.js <code>&gt;=20.19.0</code>. <code>imgcli stock</code> (via Openverse) and <code>imgcli prep</code> work with zero API keys.
+  </p>
+  <CodeBlock title="install" code={installCmd} />
+  <p>
+    Global flags supported across every command: <code>--json</code>, <code>--human</code>, <code>-q, --quiet</code>,
+    <code>-v, --version</code>, and <code>-h, --help</code> (plus env <code>IMGCLI_OUTPUT=json|human</code>).
+  </p>
+
+  <h2>BYOK Credentials &amp; Precedence</h2>
+  <p>
+    Keys are discovered in order: <strong>process environment</strong> → <code>.env.local</code> → <code>.env</code> →{" "}
+    <code>~/.config/imgcli/config.json</code> (written with <code>0600</code> permissions via <code>imgcli config set</code>).
+  </p>
+  <CodeBlock title=".env.local" code={envExample} />
+
+  <div class="callout">
+    <strong>Security rule:</strong> Never place API keys inside <code>imgcli.json</code>. Imgcli recursively checks for secret-like keys (rejecting with exit code <code>2</code>) and never prints plaintext keys in output.
+  </div>
+
+  <h2>Project Config (<code>imgcli.json</code>) &amp; <code>imgcli init</code></h2>
+  <p>
+    Run <code>imgcli init</code> at your repository root to share output directory, compression budget, and visual style across commands.
+    Defaults: <code>--out-dir public/images</code>, <code>--format webp</code>, <code>--max-kb 250</code>.
+    Additional flags: <code>--provider</code>, <code>--model</code>, <code>--style</code>, <code>--palette</code>,
+    <code>--ref</code>, <code>--aspect</code>, and <code>--force</code>.
+  </p>
+  <p>
+    Bare filenames passed to <code>-o</code> (such as <code>-o hero.webp</code>) write into <code>outDir</code>; paths containing <code>/</code> resolve relative to <code>cwd</code>.
+  </p>
+  <CodeBlock title="imgcli.json" code={projectConfigExample} />
+
+  <h2>TTY-Aware Output Contract</h2>
+  <p>
+    Interactive terminals receive compact single-line summaries. Piped / non-TTY processes, <code>--json</code>, or{" "}
+    <code>IMGCLI_OUTPUT=json</code> emit a single JSON line:
+  </p>
+  <ul>
+    <li>Success: <code>{"{ ok: true, command, data, warnings }"}</code></li>
+    <li>Failure: <code>{"{ ok: false, command, error: { code, message, hint } }"}</code></li>
+    <li>Audit failure (<code>prep audit</code>): includes full <code>data</code> (with <code>issues[]</code>) alongside <code>ok: false</code> and <code>error</code>.</li>
+    <li>Progress logs write exclusively to <code>stderr</code>, keeping <code>stdout</code> parseable.</li>
+  </ul>
+
+  <h2>Exit Codes</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Category</th>
+          <th>When it happens</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>0</code></td>
+          <td>Success</td>
+          <td>Command completed cleanly (check <code>warnings[]</code> for soft advisories).</td>
+        </tr>
+        <tr>
+          <td><code>1</code></td>
+          <td>Runtime / Audit</td>
+          <td>Network errors, HTTP <code>429</code>/<code>402</code>, safety blocks, or <code>prep audit</code> errors.</td>
+        </tr>
+        <tr>
+          <td><code>2</code></td>
+          <td>Validation</td>
+          <td>Bad flags, missing/corrupt input files, unsupported format, or <code>STRIP_BG_NON_SOLID</code>.</td>
+        </tr>
+        <tr>
+          <td><code>3</code></td>
+          <td>Authentication</td>
+          <td>Missing required API key or HTTP <code>401</code>/<code>403</code> from provider.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Config Commands</h2>
+  <p>
+    Supported keys for <code>config get|set</code>: <code>defaultProvider</code>,
+    <code>openai|gemini|openrouter</code> (<code>.apiKey</code>, <code>.baseUrl</code>, <code>.model</code>), and
+    <code>pexels|unsplash</code> (<code>.apiKey</code>, <code>.baseUrl</code>).
+  </p>
+  <CodeBlock
+    title="shell"
+    code={`imgcli config set pexels.apiKey <key>
+imgcli config get pexels.apiKey    # always redacted
+imgcli config list                 # redacted JSON summary
+imgcli config doctor               # verifies Node, sharp, providers, and imgcli.json`}
+  />
+</DocsLayout>

@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="404 Not Found — Imgcli"
+  description="The requested Imgcli page could not be found."
+  canonicalPath="/404"
+  noindex={true}
+>
+  <section class="hero hero--centered">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="hero-dot" aria-hidden="true"></span>
+        <span>HTTP 404</span>
+      </div>
+      <h1>Page <span class="serif-accent">not found.</span></h1>
+      <p class="hero-desc">
+        The route you requested does not exist on <code>imgcli.com</code>.
+      </p>
+      <div class="install-row">
+        <a href="/" class="btn-primary">Back to Home</a>
+        <a href="/recipes" class="btn-secondary">Browse Recipes</a>
+      </div>
+    </div>
+  </section>
+</Layout>

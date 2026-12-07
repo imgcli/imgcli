@@ -1,0 +1,17 @@
+---
+interface Props {
+  title?: string;
+  lang?: string;
+  code: string;
+}
+
+const { title, lang, code } = Astro.props;
+---
+
+<div class="code-box">
+  <div class="code-head">
+    <span>{title ?? lang ?? "shell"}</span>
+    <button type="button" class="copy-btn" data-copy-code aria-label="Copy code">Copy</button>
+  </div>
+  <pre><code>{code}</code></pre>
+</div>

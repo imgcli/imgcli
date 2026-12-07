@@ -1,0 +1,90 @@
+---
+import Layout from "./Layout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+}
+
+const { title, description, canonicalPath } = Astro.props;
+const current =
+  canonicalPath.replace(/\.html$/i, "").replace(/\/+$/, "") || "/";
+
+const docsNav = [
+  { href: "/docs", label: "Overview & Setup" },
+  { href: "/docs/motion", label: "imgcli motion & video" },
+  { href: "/docs/make", label: "imgcli make & recipes" },
+  { href: "/docs/stock", label: "imgcli stock" },
+  { href: "/docs/gen", label: "imgcli gen" },
+  { href: "/docs/prep", label: "imgcli prep" },
+  { href: "/docs/agents", label: "AI Agents & Skill" },
+];
+
+const activeItem = docsNav.find((d) => d.href === current);
+const breadcrumbItems = [
+  { "@type": "ListItem", position: 1, name: "Home", item: "https://imgcli.com/" },
+  { "@type": "ListItem", position: 2, name: "Docs", item: "https://imgcli.com/docs" },
+];
+if (current !== "/docs" && activeItem) {
+  breadcrumbItems.push({
+    "@type": "ListItem",
+    position: 3,
+    name: activeItem.label,
+    item: `https://imgcli.com${current}`,
+  });
+}
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: breadcrumbItems,
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  extraJsonLd={breadcrumbLd}
+>
+  <div class="container docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Reference</div>
+        <ul class="sidebar-list">
+          {
+            docsNav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={current === item.href ? "page" : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Playbooks</div>
+        <ul class="sidebar-list">
+          <li><a href="/motion">Motion &amp; Video Templates</a></li>
+          <li><a href="/recipes">Visual Image Recipes</a></li>
+          <li><a href="/guides">CLI Guides &amp; Playbooks</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Machine Endpoints</div>
+        <ul class="sidebar-list">
+          <li><a href="/llms.txt">/llms.txt</a></li>
+          <li><a href="/llms-full.txt">/llms-full.txt</a></li>
+          <li><a href="/schema/imgcli.json">/schema/imgcli.json</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <article class="prose">
+      <slot />
+    </article>
+  </div>
+</Layout>

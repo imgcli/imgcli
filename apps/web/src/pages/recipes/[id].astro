@@ -1,0 +1,241 @@
+---
+import CodeBlock from "../../components/CodeBlock.astro";
+import { ALL_RECIPES, type RecipeEntry } from "../../data/recipes";
+import Layout from "../../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return ALL_RECIPES.map((recipe) => ({
+    params: { id: recipe.id },
+    props: { recipe },
+  }));
+}
+
+interface Props {
+  recipe: RecipeEntry;
+}
+
+const { recipe } = Astro.props;
+const byId = new Map(ALL_RECIPES.map((r) => [r.id, r]));
+const related = recipe.relatedIds
+  .map((id) => byId.get(id))
+  .filter((r): r is RecipeEntry => Boolean(r));
+
+const canonicalPath = `/recipes/${recipe.id}`;
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://imgcli.com/" },
+    { "@type": "ListItem", position: 2, name: "Recipes", item: "https://imgcli.com/recipes" },
+    { "@type": "ListItem", position: 3, name: recipe.name, item: `https://imgcli.com${canonicalPath}` },
+  ],
+};
+
+const extraJsonLd: Array<Record<string, unknown>> = [breadcrumbLd];
+
+if (recipe.image) {
+  extraJsonLd.push({
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    name: `${recipe.name} (${recipe.id})`,
+    description: recipe.alt,
+    contentUrl: `https://imgcli.com${recipe.image}`,
+    url: `https://imgcli.com${canonicalPath}`,
+    width: recipe.width,
+    height: recipe.height,
+    encodingFormat: "image/webp",
+    license: "https://opensource.org/licenses/MIT",
+    creator: { "@type": "Organization", name: "Imgcli", url: "https://imgcli.com" },
+  });
+}
+
+const inspectCmd = `imgcli recipes info ${recipe.id}`;
+---
+
+<Layout
+  title={recipe.seoTitle}
+  description={recipe.seoDescription}
+  canonicalPath={canonicalPath}
+  ogImage={recipe.image ?? "https://imgcli.com/og.png"}
+  ogImageAlt={recipe.alt}
+  ogType="article"
+  extraJsonLd={extraJsonLd}
+>
+  <article class="detail-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/recipes">Recipes</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{recipe.id}</span>
+      </nav>
+
+      <header class="detail-header">
+        <div class="detail-badges">
+          <span class="badge-pill">{recipe.id}</span>
+          <span class="badge-pill">{recipe.mode === "local" ? "local · 0-key" : "ai · BYOK"}</span>
+          <span class="badge-pill">{recipe.dimensions} ({recipe.aspect})</span>
+        </div>
+        <h1>{recipe.seoH1}</h1>
+        <p class="detail-lead">{recipe.seoDescription}</p>
+      </header>
+
+      <div class="detail-showcase">
+        {
+          recipe.image ? (
+            <div class="detail-canvas">
+              <img
+                src={recipe.image}
+                alt={recipe.alt}
+                width={recipe.width}
+                height={recipe.height}
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+          ) : (
+            <div class="detail-spec-card">
+              <div class="detail-spec-label">BYOK AI Art System · Deterministic Post-Processing</div>
+              <p class="detail-spec-title">{recipe.name}</p>
+              <p class="detail-spec-meta">
+                Output: {recipe.dimensions} ({recipe.aspect}) · {recipe.postProcess}
+              </p>
+              <p class="detail-spec-note">
+                Requires your own OpenAI, Gemini, or OpenRouter API key. Configure once via{" "}
+                <code>imgcli config set openaiKey &lt;key&gt;</code> or <code>OPENAI_API_KEY</code>.
+              </p>
+            </div>
+          )
+        }
+
+        <div class="stage-dock">
+          <div class="stage-cmd-wrap">
+            <span class="stage-prompt" aria-hidden="true">$</span>
+            <code>{recipe.command}</code>
+          </div>
+          <button
+            type="button"
+            class="dock-copy-btn"
+            data-copy={recipe.command}
+            data-copy-label="Copy"
+            aria-label={`Copy ${recipe.id} command`}
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-columns">
+        <div class="prose detail-main">
+          <h2>When to use <code>{recipe.id}</code></h2>
+          <ul>
+            {recipe.useCases.map((u) => <li>{u}</li>)}
+          </ul>
+
+          <h2>Parameters &amp; CLI flags</h2>
+          <p>
+            Inspect this recipe locally anytime with <code>{inspectCmd}</code>. All{" "}
+            <a href="/docs/make">global output flags</a> (<code>-o</code>, <code>--format webp|png|avif|jpeg</code>,{" "}
+            <code>--max-kb</code>, <code>--font</code>, <code>--json</code>) also apply.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Flag</th>
+                  <th>Default</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  recipe.params.map((p) => (
+                    <tr>
+                      <td>
+                        <code>{p.flag}</code>
+                        {p.required && <span class="req-tag">required</span>}
+                      </td>
+                      <td>{p.defaultValue ? <code>{p.defaultValue}</code> : "—"}</td>
+                      <td>{p.description}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <h2>CI &amp; automation workflow</h2>
+          <CodeBlock lang="bash" code={recipe.ciSnippet} />
+
+          <h2>Related deep-dive guide</h2>
+          <p>
+            Read the complete workflow guide:{" "}
+            <a href={recipe.guideHref}>{recipe.guideLabel} →</a>
+          </p>
+        </div>
+
+        <aside class="detail-aside">
+          <div class="aside-card">
+            <div class="aside-title">Recipe Specs</div>
+            <dl class="spec-list">
+              <div>
+                <dt>Recipe ID</dt>
+                <dd><code>{recipe.id}</code></dd>
+              </div>
+              <div>
+                <dt>Execution</dt>
+                <dd>{recipe.mode === "local" ? "Offline local (~180ms)" : "BYOK AI + local post-process"}</dd>
+              </div>
+              <div>
+                <dt>API Keys</dt>
+                <dd>{recipe.mode === "local" ? "None (0-key)" : "OpenAI, Gemini, or OpenRouter"}</dd>
+              </div>
+              <div>
+                <dt>Dimensions</dt>
+                <dd>{recipe.dimensions} ({recipe.aspect})</dd>
+              </div>
+              <div>
+                <dt>Engine</dt>
+                <dd>{recipe.mode === "local" ? "Satori + bundled OFL + sharp" : recipe.postProcess}</dd>
+              </div>
+            </dl>
+            <div class="aside-actions">
+              <a href="/docs/make" class="btn-primary" style="width: 100%;">Full make reference</a>
+              <a href="/recipes" class="btn-secondary" style="width: 100%;">All 14 recipes</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="section" style="padding-top: 48px;">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Keep Exploring</p>
+            <h2 class="section-title">Related visual recipes</h2>
+          </div>
+          <a href="/recipes" class="text-link">Browse full catalog →</a>
+        </div>
+
+        <div class="matrix-grid matrix-grid--3">
+          {
+            related.map((item) => (
+              <a href={`/recipes/${item.id}`} class="matrix-cell">
+                <div>
+                  <div class="matrix-top">
+                    <span class="matrix-index">{item.dimensions}</span>
+                    <span class="matrix-cmd">{item.id}</span>
+                  </div>
+                  <h3>{item.name}</h3>
+                  <p>{item.summary}</p>
+                </div>
+                <span class="matrix-link">View recipe →</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </article>
+</Layout>

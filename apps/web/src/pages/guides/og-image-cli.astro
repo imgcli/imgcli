@@ -1,0 +1,143 @@
+---
+import CodeBlock from "../../components/CodeBlock.astro";
+import { GUIDES } from "../../data/guides";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+
+const guide = GUIDES.find((g) => g.slug === "og-image-cli")!;
+
+const faqs = [
+  {
+    q: "Why generate Open Graph images with Satori + sharp instead of Puppeteer?",
+    a: "Puppeteer and Playwright require downloading a 150–300 MB Chromium binary and spinning up a headless browser process (~1.5–3s cold start per CI job). Imgcli renders Satori SVG trees with bundled OFL fonts directly through sharp in ~180ms with zero browser binary.",
+  },
+  {
+    q: "What dimensions and format should Open Graph images use?",
+    a: "1200×630 pixels (1.90:1 aspect ratio) is the universal standard across X/Twitter, LinkedIn, Slack, Discord, and Facebook. Use PNG (`-o public/og.png`) for maximum social crawler compatibility, or WebP (`-o public/og.webp`) for modern web surfaces.",
+  },
+  {
+    q: "Does imgcli make require an internet connection or API key for OG images?",
+    a: "No. All 5 OG recipes (`og-ambient`, `og-editorial`, `og-terminal`, `og-bento`, `og-minimal`) bundle Inter, Instrument Serif, and JetBrains Mono OFL font subsets locally and run 100% offline with zero API keys.",
+  },
+];
+---
+
+<GuideLayout
+  guide={guide}
+  ogImage="/gallery/og-ambient.webp"
+  ogImageAlt="1200x630 Open Graph card rendered locally in ~180ms by imgcli make og-ambient"
+  faqs={faqs}
+>
+  <figure class="guide-figure">
+    <img
+      src="/gallery/og-ambient.webp"
+      alt="1200x630 Ambient Dark Glass Open Graph card rendered locally with imgcli make og-ambient"
+      width="1200"
+      height="630"
+      loading="eager"
+      decoding="async"
+    />
+    <figcaption>
+      Rendered locally in ~180ms via <code>imgcli make og-ambient</code> — zero Chromium, zero Figma, zero API keys.
+    </figcaption>
+  </figure>
+
+  <h2>Why avoid Puppeteer for static OG generation</h2>
+  <p>
+    Most CLI OG image scripts launch headless Chromium to screenshot an HTML page. In CI environments (GitHub Actions, Cloudflare Pages, Docker), Chromium adds hundreds of megabytes of dependencies, brittle system library errors (<code>libnss3</code>, <code>libgbm</code>), and slow cold starts.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Approach</th>
+          <th>Typical Render Time</th>
+          <th>Binary / Setup Overhead</th>
+          <th>Offline / CI Reliability</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Imgcli (<code>satori</code> + <code>sharp</code>)</strong></td>
+          <td>~180ms per 1200×630 card</td>
+          <td>Single npm CLI + 158 KB OFL fonts</td>
+          <td>100% deterministic offline</td>
+        </tr>
+        <tr>
+          <td>Puppeteer / Playwright</td>
+          <td>1,500–3,500ms cold start</td>
+          <td>~250 MB Chromium + OS libs</td>
+          <td>Font fallback &amp; sandbox quirks</td>
+        </tr>
+        <tr>
+          <td>Hosted OG SaaS API</td>
+          <td>Network + rate limits</td>
+          <td>API key &amp; monthly quota</td>
+          <td>Requires outbound network</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>1. Choose one of 5 built-in 1200×630 OG recipes</h2>
+  <ul>
+    <li><a href="/recipes/og-ambient"><code>og-ambient</code></a> — Floating translucent dark glass panel over optical blurred lighting (ideal for SaaS and product launches).</li>
+    <li><a href="/recipes/og-editorial"><code>og-editorial</code></a> — Warm archival paper with bundled Instrument Serif headlines (ideal for blogs and essays).</li>
+    <li><a href="/recipes/og-terminal"><code>og-terminal</code></a> — Matte obsidian developer launch card with terminal command and output lines.</li>
+    <li><a href="/recipes/og-bento"><code>og-bento</code></a> — Split layout pairing a headline with a 2×2 metric bento grid.</li>
+    <li><a href="/recipes/og-minimal"><code>og-minimal</code></a> — High-contrast Swiss monochrome typography over a fine dot grid (light or dark).</li>
+  </ul>
+
+  <h2>2. Render a production <code>og.png</code> in one command</h2>
+  <CodeBlock
+    lang="bash"
+    code={`npm install -g @imgcli/cli
+
+imgcli make og-ambient \\
+  --brand "Acme" \\
+  --logo brand/logo.svg \\
+  --title "Ship static OG cards in 180ms" \\
+  --subtitle "Deterministic Satori + sharp pipeline for CI." \\
+  --tag "ENGINEERING" \\
+  -o public/og.png`}
+  />
+
+  <h2>3. Batch-generate OG cards for every blog post in CI</h2>
+  <p>
+    Because <code>imgcli make</code> exits cleanly with deterministic file writes and supports <code>--json</code> output, you can run it across Markdown frontmatter in Node.js or a GitHub Action before <code>astro build</code> or <code>next build</code>:
+  </p>
+  <CodeBlock
+    lang="bash"
+    code={`# Example: render editorial OG cards for a list of post slugs
+node -e '
+const { execFileSync } = require("node:child_process");
+const posts = [
+  { slug: "satori-cli", title: "Replacing Puppeteer with Local Satori Recipes", tag: "POST · 01" },
+  { slug: "webp-budgets", title: "Enforcing Hard WebP Size Budgets in CI", tag: "POST · 02" },
+];
+for (const p of posts) {
+  execFileSync("imgcli", [
+    "make", "og-editorial",
+    "--brand", "Field Notes",
+    "--title", p.title,
+    "--tag", p.tag,
+    "-o", \`public/og/\${p.slug}.png\`,
+  ]);
+}
+'`}
+  />
+
+  <h2>4. Wire the canonical meta tags</h2>
+  <CodeBlock
+    lang="html"
+    code={`<meta property="og:image" content="https://example.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://example.com/og.png" />`}
+  />
+  <p>
+    Before deploying, verify dimensions and file weight across your <code>public/</code> folder using{" "}
+    <a href="/guides/webp-avif-cli-budget"><code>imgcli prep audit</code></a> — it automatically flags OG images that break the 1200×630 ratio.
+  </p>
+</GuideLayout>

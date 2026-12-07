@@ -1,0 +1,125 @@
+---
+import CodeBlock from "../../components/CodeBlock.astro";
+import { GUIDES } from "../../data/guides";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+
+const guide = GUIDES.find((g) => g.slug === "motion-graphics-cli-remotion")!;
+
+const faqs = [
+  {
+    q: "How does Imgcli compare to Remotion for AI coding agents?",
+    a: "Remotion is the gold standard when you want a full React video studio with custom audio tracks and complex timelines. Imgcli solves the 80% fast-path directly from the CLI: render 1280×720 H.264 MP4, GIF, or zero-ffmpeg animated WebP motion graphics in ~2 seconds with zero Chromium download — and when you outgrow a preset, pass `--export-remotion Clip.tsx` to hand off clean React source directly to Remotion.",
+  },
+  {
+    q: "Do I need ffmpeg installed to render animations with imgcli motion?",
+    a: "Only for `.mp4`, `.webm`, and `.gif`. If you output `.webp` (`-o clip.webp`), Imgcli encodes multi-frame animated WebP natively in `sharp` with zero external binaries.",
+  },
+  {
+    q: "Can Claude Code or Codex invoke imgcli motion automatically?",
+    a: "Yes. Install the bundled skill via `imgcli skill install --target all`. Your agent discovers all 5 templates with `imgcli motions --json`, inspects flags via `imgcli motions info <id>`, and renders MP4 clips + WebP posters cleanly into `public/`.",
+  },
+];
+---
+
+<GuideLayout
+  guide={guide}
+  ogImage="/motion/motion-launch.webp"
+  ogImageAlt="Kinetic spring-physics launch video rendered locally in ~2 seconds by imgcli motion"
+  faqs={faqs}
+>
+  <figure class="guide-figure">
+    <video
+      src="/motion/motion-launch.mp4"
+      poster="/motion/motion-launch.webp"
+      width="1280"
+      height="720"
+      autoplay
+      loop
+      muted
+      playsinline
+      style="display: block; width: 100%; height: auto; border-radius: 8px;"
+    />
+    <figcaption>
+      1280×720 H.264 MP4 (107 KB) rendered in ~1.9 seconds locally via <a href="/motion/motion-launch"><code>imgcli motion motion-launch</code></a> — zero headless Chrome.
+    </figcaption>
+  </figure>
+
+  <h2>Why programmatic motion graphics shouldn't require a 300 MB browser in CI</h2>
+  <p>
+    Product launches, release changelogs, terminal demos, and benchmark announcements perform dramatically better as short auto-playing videos than static screenshots — yet setting up headless Chromium or After Effects templates just to render a 4-second clip slows down every release and AI agent loop.
+  </p>
+  <p>
+    <code>imgcli motion</code> renders spring-physics keyframes in parallel with Satori, bundled OFL fonts, and <code>sharp</code>, piping raw RGBA frames straight into <code>ffmpeg</code> (or native animated WebP via <code>sharp</code>) in roughly 2 seconds.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Workflow</th>
+          <th>Cold Render Speed</th>
+          <th>Browser Binary</th>
+          <th>Best Fit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Imgcli (<code>imgcli motion</code>)</strong></td>
+          <td>~1.8–3.5s per 4s HD MP4</td>
+          <td>0 MB (Satori + sharp)</td>
+          <td>Instant CLI clips, CI releases, Claude Code / Codex agents</td>
+        </tr>
+        <tr>
+          <td>Remotion Studio</td>
+          <td>10–30s+ (Chromium)</td>
+          <td>~250 MB Chromium</td>
+          <td>Multi-scene custom React films with audio tracks</td>
+        </tr>
+        <tr>
+          <td>Imgcli + <code>--export-remotion</code></td>
+          <td>Instant CLI + editable TSX</td>
+          <td>Optional</td>
+          <td>Start with one CLI command, eject to Remotion anytime</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>1. Five built-in spring-physics motion templates</h2>
+  <ul>
+    <li><a href="/motion/motion-launch"><code>motion-launch</code></a> — Kinetic product launch title reveal with glowing CLI install pill and progress sweep.</li>
+    <li><a href="/motion/motion-terminal"><code>motion-terminal</code></a> — Character-by-character terminal typing demo with sequential green-dot output lines.</li>
+    <li><a href="/motion/motion-metrics"><code>motion-metrics</code></a> — Animated 2×2 Bento KPI count-up cards with progress bars.</li>
+    <li><a href="/motion/motion-changelog"><code>motion-changelog</code></a> — Version-badged release changelog video for GitHub Releases and social posts.</li>
+    <li><a href="/motion/motion-browser"><code>motion-browser</code></a> — Animates any raw UI screenshot inside spring-lifted macOS browser chrome.</li>
+  </ul>
+
+  <h2>2. Render an MP4 + WebP poster + Remotion TSX in one pass</h2>
+  <CodeBlock
+    lang="bash"
+    code={`imgcli motion motion-launch \\
+  --brand "Imgcli" \\
+  --title "Premium Visual Assets for AI Agents" \\
+  --subtitle "Create images, motion graphics, and videos with your AI agent." \\
+  --cmd "npm install -g @imgcli/cli" \\
+  --poster public/motion/launch.webp \\
+  --export-remotion src/remotion/LaunchComposition.tsx \\
+  -o public/motion/launch.mp4`}
+  />
+
+  <h2>3. Zero-ffmpeg animated WebP fallback</h2>
+  <p>
+    Running inside a minimal Docker image or CI runner without <code>ffmpeg</code>? Pass a <code>.webp</code> filename and Imgcli encodes a crisp multi-frame animated WebP natively in <code>sharp</code>:
+  </p>
+  <CodeBlock
+    lang="bash"
+    code={`imgcli motion motion-metrics \\
+  --title "Zero headless Chrome. Studio speed." \\
+  --stats "182ms|OG card,19|Recipes,0|Browsers,100%|MIT" \\
+  -o public/motion/metrics-animated.webp`}
+  />
+  <p>
+    See every CLI option and JSON output contract in the{" "}
+    <a href="/docs/motion"><code>imgcli motion</code> reference</a>.
+  </p>
+</GuideLayout>

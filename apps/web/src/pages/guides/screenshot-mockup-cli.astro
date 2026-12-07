@@ -1,0 +1,110 @@
+---
+import CodeBlock from "../../components/CodeBlock.astro";
+import { GUIDES } from "../../data/guides";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+
+const guide = GUIDES.find((g) => g.slug === "screenshot-mockup-cli")!;
+
+const faqs = [
+  {
+    q: "Can imgcli frame a screenshot automatically after Playwright captures it?",
+    a: "Yes. Pipe or chain `npx playwright screenshot` directly into `imgcli make shot-browser --input raw.png --url \"app.example.com\" --bg aurora -o public/mockup.webp` for fully automated docs and changelog screenshots.",
+  },
+  {
+    q: "How does Before/After comparison handle images with different dimensions?",
+    a: "`shot-compare` automatically normalizes both `--before` and `--after` inputs cleanly into balanced side-by-side studio panels with crisp numbered badges (`01` / `02`) and multi-layer drop shadows.",
+  },
+  {
+    q: "Can I use a custom solid brand hex instead of a gradient backdrop?",
+    a: "Yes. Pass any 6-digit hex color to `--bg`, such as `--bg \"#f1f0eb\"`, or pick a built-in optical studio preset (`obsidian`, `aurora`, `warm-stone`, `mesh-violet`, `clean-light`).",
+  },
+];
+---
+
+<GuideLayout
+  guide={guide}
+  ogImage="/gallery/shot-browser.webp"
+  ogImageAlt="Browser screenshot mockup framed locally by imgcli make shot-browser"
+  faqs={faqs}
+>
+  <figure class="guide-figure">
+    <img
+      src="/gallery/shot-browser.webp"
+      alt="Studio browser window mockup rendered from a raw dashboard screenshot via imgcli make shot-browser"
+      width="1600"
+      height="1000"
+      loading="eager"
+      decoding="async"
+    />
+    <figcaption>
+      Generated with <a href="/recipes/shot-browser"><code>imgcli make shot-browser</code></a> from a raw PNG capture in ~200ms.
+    </figcaption>
+  </figure>
+
+  <h2>Why automate screenshot framing from the CLI</h2>
+  <p>
+    Every time a product UI changes, manually screenshotting pages, dragging them into Figma or a browser mockup generator, exporting PNGs, and compressing them to WebP becomes a chore teams skip — leaving docs and READMEs stale.
+  </p>
+  <p>
+    With Imgcli, framing and compressing screenshots becomes a repeatable script you can run locally, in GitHub Actions, or directly from an AI coding agent.
+  </p>
+
+  <h2>1. Frame any raw screenshot in dark or light browser chrome</h2>
+  <CodeBlock
+    lang="bash"
+    code={`imgcli make shot-browser \\
+  --input raw-dashboard.png \\
+  --url "app.example.com/overview" \\
+  --title "Production Asset Performance" \\
+  --subtitle "Real-time edge telemetry across 300+ PoPs" \\
+  --bg aurora \\
+  --theme dark \\
+  --max-kb 180 \\
+  -o public/images/dashboard-mockup.webp`}
+  />
+  <p>
+    See all parameters and presets on the <a href="/recipes/shot-browser"><code>shot-browser</code> recipe reference</a>.
+  </p>
+
+  <h2>2. Build side-by-side Before / After comparison cards</h2>
+  <figure class="guide-figure">
+    <img
+      src="/gallery/shot-compare.webp"
+      alt="Side-by-side Before and After comparison card rendered by imgcli make shot-compare"
+      width="1600"
+      height="1000"
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      Side-by-side proof generated via <a href="/recipes/shot-compare"><code>imgcli make shot-compare</code></a>.
+    </figcaption>
+  </figure>
+  <CodeBlock
+    lang="bash"
+    code={`imgcli make shot-compare \\
+  --before before-redesign.png \\
+  --after after-redesign.png \\
+  --before-label "Before (v1)" \\
+  --after-label "After (v2)" \\
+  --title "Navigation & Gallery Redesign" \\
+  --bg obsidian \\
+  -o docs/images/v2-comparison.webp`}
+  />
+
+  <h2>3. Pair with GitHub repo banners &amp; release cards</h2>
+  <p>
+    Complete your release kit from the exact same terminal session using{" "}
+    <a href="/recipes/banner-repo"><code>banner-repo</code></a> (1280×640 GitHub Social Preview) and{" "}
+    <a href="/recipes/card-changelog"><code>card-changelog</code></a> (1200×675 16:9 changelog card):
+  </p>
+  <CodeBlock
+    lang="bash"
+    code={`imgcli make card-changelog \\
+  --brand "Acme" \\
+  --release "v2.4.0" \\
+  --title "Zero-downtime asset deployments" \\
+  --bullets "Instant rollbacks|Automatic WebP budgets|Built-in ref audits" \\
+  -o release-v2.4.webp`}
+  />
+</GuideLayout>

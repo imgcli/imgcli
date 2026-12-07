@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://imgcli.com/schema/imgcli.json",
+  "title": "Imgcli Project Configuration",
+  "description": "Shared project-level visual style lock and web image budget configuration for Imgcli. Never store API keys in this file.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri",
+      "description": "JSON Schema URI for editor validation and autocomplete."
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Default brand or project name inherited by `imgcli make` Visual Recipes."
+    },
+    "provider": {
+      "type": "string",
+      "enum": ["openai", "gemini", "openrouter"],
+      "description": "Default AI image generation provider."
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Default AI image generation model ID."
+    },
+    "style": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Built-in style preset (editorial-minimal, 3d-clay, flat-vector, isometric-saas, photo-studio, technical-diagram) or custom visual style description."
+    },
+    "palette": {
+      "type": "array",
+      "description": "Brand hex color palette injected into image generation prompts.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "refs": {
+      "type": "array",
+      "description": "Default anchor reference image paths (resolved relative to imgcli.json directory).",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "outDir": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Default output directory for bare -o filenames (resolved relative to imgcli.json directory)."
+    },
+    "format": {
+      "type": "string",
+      "enum": ["webp", "avif", "png", "jpeg"],
+      "description": "Default output raster format when not specified on the CLI."
+    },
+    "maxKb": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Default maximum file size budget in KB."
+    },
+    "aspect": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[0-9]+(\\.[0-9]+)?:[0-9]+(\\.[0-9]+)?$",
+      "description": "Default target aspect ratio used by `imgcli gen` (e.g. 16:9, 4:3, 1:1, 1.91:1)."
+    }
+  }
+}

@@ -1,0 +1,83 @@
+---
+import CodeBlock from "../../components/CodeBlock.astro";
+import { GUIDES } from "../../data/guides";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+
+const guide = GUIDES.find((g) => g.slug === "webp-avif-cli-budget")!;
+
+const faqs = [
+  {
+    q: "How does --max-kb work without ruining visual sharpness?",
+    a: "`imgcli prep` runs a deterministic binary search over encoder quality (respecting EXIF orientation via `.rotate()` and keeping lossless intermediate buffers so it never double-compresses lossy JPEGs), finding the highest quality that fits cleanly under your KB budget.",
+  },
+  {
+    q: "What does imgcli prep audit --check-refs actually scan?",
+    a: "It scans HTML, JSX, TSX, Astro, MDX, Markdown, and CSS (`url(/...)`) files in your source directory for static image paths and verifies every referenced file exists in `public/`, while also checking max file weight, oversized legacy PNG/JPEG files, and 1200×630 OG aspect ratios.",
+  },
+  {
+    q: "When should I use --flatten <hex,...>?",
+    a: "When you have AI-generated or scanned flat 2D editorial art that suffers from subtle background vignetting, gradients, or off-palette compression noise. `--flatten` maps each pixel deterministically to your exact brand palette while preserving anti-aliased edge smoothness.",
+  },
+];
+---
+
+<GuideLayout
+  guide={guide}
+  ogImage="/gallery/shot-compare.webp"
+  ogImageAlt="Before and after comparison showing deterministic sharp palette flattening and WebP optimization"
+  faqs={faqs}
+>
+  <h2>Why image weight budgets belong in CI, not manual review</h2>
+  <p>
+    A single uncompressed 2.4 MB screenshot committed to <code>public/</code> silently tanks Largest Contentful Paint (LCP) and Core Web Vitals. Guessing a fixed quality like <code>-q 80</code> still produces unpredictable file sizes depending on image complexity.
+  </p>
+  <p>
+    <code>imgcli prep</code> solves both halves offline with <code>sharp</code>: deterministic <strong>KB-budget fitting</strong> (<code>--max-kb</code>) at creation time, and <strong>zero-config CI auditing</strong> (<code>prep audit --check-refs</code>) before deploy.
+  </p>
+
+  <h2>1. Convert &amp; fit images under a strict KB budget</h2>
+  <CodeBlock
+    lang="bash"
+    code={`# Convert a heavy screenshot to WebP, cap width at 1600px, and guarantee <= 150 KB
+imgcli prep raw-hero.png \\
+  --format webp \\
+  --width 1600 \\
+  --max-kb 150 \\
+  -o public/images/hero.webp
+
+# Batch-convert an entire folder to AVIF under 120 KB per file
+imgcli prep assets/raw --format avif --max-kb 120 -o public/images`}
+  />
+
+  <h2>2. Strip solid backgrounds or flatten muddy AI palettes</h2>
+  <CodeBlock
+    lang="bash"
+    code={`# Clean white backdrop cutout + tight alpha trim
+imgcli prep product.png --strip-bg --trim --format webp -o public/product.webp
+
+# Deterministic 3-color palette quantization (preserves anti-aliased strokes)
+imgcli prep raw-illustration.png \\
+  --flatten "#e6ddd1,#faf7f1,#181715" \\
+  --format webp \\
+  -o public/blog/illustration.webp`}
+  />
+
+  <h2>3. Gate PRs in GitHub Actions with <code>prep audit</code></h2>
+  <p>
+    Add one line to your CI workflow to catch oversized assets, broken <code>/images/...</code> references in source code, and mismatched OG card ratios before production deploy:
+  </p>
+  <CodeBlock
+    lang="yaml"
+    code={`# .github/workflows/ci.yml
+- name: Audit static images and source references
+  run: |
+    npx @imgcli/cli prep audit public \\
+      --max-kb 250 \\
+      --check-refs src \\
+      --strict`}
+  />
+  <p>
+    In <code>--strict</code> mode, warnings (oversized assets or mismatched OG aspect ratios) exit non-zero so CI blocks regressions automatically. See every flag in the{" "}
+    <a href="/docs/prep"><code>imgcli prep</code> reference</a>.
+  </p>
+</GuideLayout>

@@ -1,0 +1,89 @@
+---
+import CodeBlock from "../../components/CodeBlock.astro";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+
+const quickExamples = `# Discover all 14 built-in recipes or inspect exact flags
+imgcli recipes --local
+imgcli recipes info og-ambient
+
+# Render a dark glass OG card locally (~180ms, zero API keys)
+imgcli make og-ambient \\
+  --brand "Acme" \\
+  --title "Ship deterministic visuals from your terminal" \\
+  --tag "v2.0" -o public/og.webp
+
+# Frame a raw UI screenshot inside a studio browser window
+imgcli make shot-browser \\
+  --input raw-screen.png --url "acme.dev/app" --bg aurora \\
+  --title "Live Production Metrics" -o public/images/mockup.webp
+
+# Build a side-by-side Before / After comparison card
+imgcli make shot-compare \\
+  --before old.png --after new.png \\
+  --before-label "Before" --after-label "After" \\
+  --title "3-Color Palette Flattening" -o public/images/compare.webp
+
+# Generate a palette-flattened warm-ink editorial illustration (BYOK)
+imgcli make art-warm-ink \\
+  --prompt "automated code review catching a fragile bridge" \\
+  -o public/images/editorial.webp`;
+---
+
+<DocsLayout
+  title="imgcli make & recipes — Visual Recipe Engine Reference — Imgcli"
+  description="Render 10 zero-key local OG, browser mockup, banner, and quote recipes plus 4 BYOK AI art systems with deterministic sharp palette flattening."
+  canonicalPath="/docs/make"
+>
+  <h1><code>imgcli make</code> &amp; <code>imgcli recipes</code></h1>
+  <p class="lead">
+    Deterministic visual rendering powered by <code>satori</code>, bundled OFL typography (<code>Inter</code>,
+    <code>JetBrains Mono</code>, <code>Instrument Serif</code>), and <code>sharp</code>. Zero headless browser, zero Python.
+  </p>
+
+  <CodeBlock title="examples" code={quickExamples} />
+
+  <h2>10 Zero-Key Local Recipes</h2>
+  <p>
+    Browse live rendered previews on the <a href="/recipes">Visual Recipe Catalog</a>. Every local recipe runs offline,
+    pipes through <code>prepBuffer</code> for <code>--format</code> / <code>--max-kb</code> / <code>blurDataURL</code>,
+    and inherits <code>brand</code>, <code>palette</code>, and <code>outDir</code> from <code>imgcli.json</code>.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Recipe ID</th>
+          <th>Size</th>
+          <th>Key Flags</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>og-ambient</code></td><td>1200×630</td><td><code>--title</code>, <code>--brand</code>, <code>--subtitle</code>, <code>--tag</code>, <code>--bg</code>, <code>--accent</code>, <code>--logo</code></td></tr>
+        <tr><td><code>og-editorial</code></td><td>1200×630</td><td><code>--title</code>, <code>--brand</code>, <code>--subtitle</code>, <code>--tag</code>, <code>--bg</code>, <code>--accent</code></td></tr>
+        <tr><td><code>og-terminal</code></td><td>1200×630</td><td><code>--title</code>, <code>--cmd</code>, <code>--output-text "a|b|c"</code>, <code>--brand</code>, <code>--tag</code></td></tr>
+        <tr><td><code>og-bento</code></td><td>1200×630</td><td><code>--title</code>, <code>--stats "180ms|Render,0|Keys,..."</code>, <code>--theme dark|light</code></td></tr>
+        <tr><td><code>og-minimal</code></td><td>1200×630</td><td><code>--title</code>, <code>--theme dark|light</code>, <code>--brand</code>, <code>--tag</code>, <code>--footer</code></td></tr>
+        <tr><td><code>shot-browser</code></td><td>1600×1000</td><td><code>--input &lt;img&gt;</code>, <code>--url</code>, <code>--bg aurora|obsidian|warm-stone|mesh-violet|clean-light</code>, <code>--title</code></td></tr>
+        <tr><td><code>shot-compare</code></td><td>1600×1000</td><td><code>--before &lt;img&gt;</code>, <code>--after &lt;img&gt;</code>, <code>--before-label</code>, <code>--after-label</code>, <code>--title</code></td></tr>
+        <tr><td><code>banner-repo</code></td><td>1280×640</td><td><code>--title</code>, <code>--brand</code>, <code>--cmd</code>, <code>--tag</code>, <code>--bg</code>, <code>--logo</code></td></tr>
+        <tr><td><code>card-changelog</code></td><td>1200×675</td><td><code>--title</code>, <code>--release "v1.0.0"</code>, <code>--bullets "A|B|C"</code>, <code>--brand</code></td></tr>
+        <tr><td><code>card-quote</code></td><td>1200×675</td><td><code>--quote</code>, <code>--author</code>, <code>--role</code>, <code>--avatar &lt;img&gt;</code>, <code>--theme light|dark</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4 BYOK AI Art Recipes + Deterministic Post-Processing</h2>
+  <ul>
+    <li><strong><code>art-warm-ink</code></strong>: Ships built-in original style anchors and runs pure TypeScript/<code>sharp</code> 3-color palette quantization (<code>flattenToPalette</code>) by default to eliminate muddy AI gradients while preserving anti-aliased ink strokes (opt out with <code>--no-flatten</code>).</li>
+    <li><strong><code>art-isometric-tech</code></strong>: Clean dark-studio 30° isometric diagrams with optional deterministic vector title overlay (<code>--overlay-title</code>, <code>--overlay-subtitle</code>, <code>--overlay-tag</code>).</li>
+    <li><strong><code>art-clay-object</code></strong>: Single isolated matte 3D icon object with native transparent or solid-white + <code>--strip-bg</code> cutout.</li>
+    <li><strong><code>art-cutaway-diagram</code></strong>: Multi-layer paper-cut technical explainers with empty lower safe zone for exact vector title/caption overlays.</li>
+  </ul>
+
+  <h2>Custom Fonts (CJK &amp; Brand Typography)</h2>
+  <p>
+    Latin typography (<code>Inter</code>, <code>JetBrains Mono</code>, <code>Instrument Serif</code>) is bundled inside
+    <code>@imgcli/cli</code> with zero network fetches. Pass <code>--font ./path/to/font.ttf</code> (supports
+    <code>.ttf</code>, <code>.otf</code>, <code>.woff</code>) to render Chinese, Japanese, Korean, or custom brand typefaces.
+  </p>
+</DocsLayout>

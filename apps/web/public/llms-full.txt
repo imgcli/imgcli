@@ -1,0 +1,182 @@
+# Imgcli — Full CLI Reference (`@imgcli/cli` v1.0.0)
+
+> Premium Visual Assets for AI Agents — create images, motion graphics, and videos with your AI agent.
+
+Website: https://imgcli.com
+Motion Catalog: https://imgcli.com/motion
+Image Recipes: https://imgcli.com/recipes
+CLI Guides: https://imgcli.com/guides
+Repository: https://github.com/imgcli/imgcli
+Install: `npm install -g @imgcli/cli` (Node.js >=20.19.0) or `npx @imgcli/cli`
+Skill Install: `imgcli skill install --target all --scope project` or `npx skills add imgcli/imgcli`
+
+---
+
+## Global Flags, Output Contract & Exit Codes
+
+Global flags: `--json`, `--human`, `-q, --quiet`, `-v, --version`, `-h, --help` (and env `IMGCLI_OUTPUT=json|human`).
+
+- Interactive TTY: compact human-readable summary.
+- Non-TTY / pipes / `--json` / `IMGCLI_OUTPUT=json`: single-line JSON envelope:
+  - Success: `{ "ok": true, "command": "...", "data": { ... }, "warnings": [] }`
+  - Error: `{ "ok": false, "command": "...", "error": { "code": "...", "message": "...", "hint": "..." } }`
+  - `prep audit` failure: `{ "ok": false, "command": "prep audit", "data": { ... }, "error": { "code": "AUDIT_FAILED", ... }, "warnings": [] }`
+- Progress messages write strictly to `stderr`. Plaintext API keys are never emitted.
+- Exit codes:
+  - `0`: Success
+  - `1`: Runtime/network error, HTTP 429/402, safety block, or `prep audit` errors
+  - `2`: Validation/argument/file/format error or `STRIP_BG_NON_SOLID`
+  - `3`: Missing API key or HTTP 401/403 authentication failure
+
+---
+
+## Environment Variables & Credentials
+
+Discovery order: process env > `.env.local` > `.env` > `~/.config/imgcli/config.json` (mode `0600`).
+
+- Stock keys (optional — Openverse works with zero keys): `PEXELS_API_KEY`, `UNSPLASH_ACCESS_KEY`, `UNSPLASH_APP_NAME`
+- Generation keys (BYOK): `OPENAI_API_KEY`, `GEMINI_API_KEY` / `GOOGLE_API_KEY`, `OPENROUTER_API_KEY`
+- Base URL overrides: `OPENAI_BASE_URL`, `GEMINI_BASE_URL`, `OPENROUTER_BASE_URL`, `PEXELS_BASE_URL`, `UNSPLASH_BASE_URL`, `OPENVERSE_BASE_URL`
+- Config location overrides: `IMGCLI_CONFIG_DIR`, `XDG_CONFIG_HOME`
+
+---
+
+## Project Configuration (`imgcli.json`) & `imgcli init`
+
+Schema: `https://imgcli.com/schema/imgcli.json`
+Discovered upward from `cwd` until `.git` root. Never store API keys (top-level or nested) in `imgcli.json`.
+
+Fields: `$schema`, `brand`, `provider` (`openai|gemini|openrouter`), `model`, `style`, `palette[]`, `refs[]` (relative to `imgcli.json` dir), `outDir` (bare `-o file.webp` lands here; paths with `/` resolve relative to `cwd`), `format` (`webp|avif|png|jpeg`), `maxKb`, `aspect` (used by `gen`).
+
+```bash
+imgcli init [--brand "Acme"] [--provider openai|gemini|openrouter] [--model <id>] [--style <preset>] [--palette "#hex,#hex"] [--ref <path>]... [--out-dir public/images] [--format webp] [--max-kb 250] [--aspect 16:9] [--force]
+```
+
+---
+
+## `imgcli motions` & `imgcli motion` (Spring-Physics Motion Graphics & Video Engine)
+
+Zero-browser programmatic video and motion graphics renderer built on Satori, bundled OFL fonts (`Inter`, `Instrument Serif`, `JetBrains Mono`), and `sharp` multi-core parallel frame rendering.
+
+- Encodes H.264 `.mp4` (`+faststart`), `.webm`, and `.gif` via local `ffmpeg` raw RGBA stdin piping (zero temp PNG disk files).
+- Encodes multi-frame animated `.webp` natively via `sharp` when `ffmpeg` is not installed.
+- Optional `--poster <path>` saves the peak hero frame as `.webp`/`.png`/`.jpg`.
+- Optional `--export-remotion <path.tsx>` outputs a clean standalone Remotion React component (`useCurrentFrame`, `useVideoConfig`, `spring`, `interpolate`) pre-filled with the CLI options.
+
+```bash
+imgcli motions [--category launch|terminal|metrics|changelog|mockup]
+imgcli motions info <templateId>
+imgcli motion <templateId> [-o <out.mp4|webm|gif|webp>] [--format mp4|webm|gif|webp] [--fps 5-60] [--duration 0.5-20] [--width <evenPx>] [--height <evenPx>] [--poster <path>] [--export-remotion <file.tsx>] [--title <text>] [--subtitle <text>] [--brand <text>] [--tag <text>] [--footer <text>] [--cmd <text>] [--output-text "a|b|c"] [--stats "v|label,..."] [--bullets "a|b|c"] [--release <ver>] [--url <text>] [--input <screenshot>] [--bg obsidian|aurora|warm-stone|mesh-violet|#hex] [--accent #hex] [--theme dark|light] [--font <ttf|otf|woff>]
+```
+
+Built-in 5 zero-key motion templates (default 1280x720 @ 30fps):
+- `motion-launch` (4.0s): Kinetic dark glass launch title reveal + install command pill + progress bar.
+- `motion-terminal` (4.5s): Character-by-character terminal typing demo + sequential green-dot output lines.
+- `motion-metrics` (4.0s): Split studio layout + 2x2 Bento KPI animated count-up cards & fill bars.
+- `motion-changelog` (4.5s): Release version stamp + staggered feature highlight rows.
+- `motion-browser` (4.0s): Spring-lifted macOS browser window animating any `--input` UI screenshot.
+
+`motion` JSON `data` shape:
+`{ template, output, format, width, height, fps, durationSec, frames, bytes, encoder, poster?, remotionFile?, renderMs }`
+
+---
+
+## `imgcli recipes` & `imgcli make` (Visual Recipe Engine)
+
+Deterministic `satori` + bundled OFL fonts (`Inter`, `JetBrains Mono`, `Instrument Serif`) + `sharp` rendering engine.
+
+```bash
+imgcli recipes [--category og|mockup|banner|card|art] [--local]
+imgcli recipes info <recipeId>
+imgcli make <recipeId> -o <output> [--title <text>] [--subtitle <text>] [--brand <text>] [--tag <text>] [--footer <text>] [--theme dark|light] [--bg obsidian|aurora|warm-stone|mesh-violet|clean-light|#hex] [--accent #hex] [--logo <path>] [--font <ttf|otf|woff>] [--cmd <text>] [--output-text "a|b|c"] [--stats "k|v,..."] [--release <ver>] [--bullets "a|b|c"] [--quote <text>] [--author <text>] [--role <text>] [--avatar <path>] [--input <path>] [--url <text>] [--before <path>] [--after <path>] [--before-label <text>] [--after-label <text>] [--prompt <text>] [--provider openai|gemini|openrouter] [--palette "#hex,..."] [--flatten|--no-flatten] [--overlay-title <text>] [--overlay-subtitle <text>] [--overlay-tag <text>] [--transparent] [--width <px>] [--height <px>] [--format webp|avif|png|jpeg] [--quality 1-100] [--max-kb <n>] [--no-blur]
+```
+
+Built-in 10 zero-key local recipes: `og-ambient` (1200x630), `og-editorial` (1200x630), `og-terminal` (1200x630), `og-bento` (1200x630), `og-minimal` (1200x630), `shot-browser` (1600x1000), `shot-compare` (1600x1000), `banner-repo` (1280x640), `card-changelog` (1200x675), `card-quote` (1200x675).
+Built-in 4 BYOK AI art recipes: `art-warm-ink` (3-color `flattenToPalette`), `art-isometric-tech` (vector overlay), `art-clay-object` (cutout), `art-cutaway-diagram` (safe-zone vector overlay).
+
+`make` JSON `data` shape:
+`{ recipe, mode, category, provider?, model?, postProcessed[], path, format, width, height, aspectRatio, inputBytes, bytes, savingsPercent, quality, budgetMet, blurDataURL? }`
+
+---
+
+## `imgcli stock`
+
+Commercial photography search and download with top-5 dead-link/SSRF failover, local optimization, and idempotent `ATTRIBUTIONS.md` upserts.
+
+Provider priority: `--provider` > `PEXELS_API_KEY` > `UNSPLASH_ACCESS_KEY` > `openverse` (zero-key fallback).
+
+- **Openverse**: Enforces `license_type=commercial,modification`, `mature=false`, `filter_dead=true`, `category=photograph`, and client-side modern-photo reranking.
+- **Pexels**: Bare `Authorization: <key>` header + rate-limit header checks.
+- **Unsplash**: `Authorization: Client-ID <key>`, maps `square` -> `squarish`, triggers `links.download_location` with auth header, attaches UTM referral links.
+
+```bash
+imgcli stock search "<query>" [--provider openverse|pexels|unsplash] [--orientation landscape|portrait|square] [--min-width 800] [--limit 10]
+imgcli stock get "<query>" -o <output> [--pick 1] [--aspect 16:9] [--width <px>] [--height <px>] [--format webp|avif|png|jpeg] [--quality 1-100] [--max-kb <n>] [--no-blur] [--attributions <path>] [--no-attributions]
+imgcli stock get --id <openverse|pexels|unsplash>:<id> -o <output>
+```
+
+`stock get` JSON `data` shape:
+`{ id, provider, title, source, license, author, sourceUrl?, hotlinkUrl?, path, format, width, height, aspectRatio, inputBytes, bytes, savingsPercent, quality, budgetMet, blurDataURL?, attribution: { required, text, file? } }`
+
+---
+
+## `imgcli gen`
+
+Style-locked BYOK image generation & editing.
+
+Provider priority: `--provider` > `imgcli.json` > user `defaultProvider` > `OPENAI_API_KEY` > `GEMINI_API_KEY`/`GOOGLE_API_KEY` > `OPENROUTER_API_KEY`.
+
+Default models:
+- `openai`: `gpt-image-2.5-flare` (JSON `/v1/images/generations`; multipart `/v1/images/edits` with `--ref`; native `--transparent`)
+- `gemini`: `gemini-3.1-flash-image` (`:generateContent` with `x-goog-api-key`, closest standard ratio mapping)
+- `openrouter`: `google/gemini-2.5-flash-image` (`/api/v1/images` with guarded `/api/v1/chat/completions` fallback including `image_config.aspect_ratio`, excluding 401/402/403/429)
+
+Style presets: `editorial-minimal`, `3d-clay`, `flat-vector`, `isometric-saas`, `photo-studio`, `technical-diagram`.
+
+```bash
+imgcli gen "<prompt>" [-o <output>] [--provider openai|gemini|openrouter] [--model <id>] [--ref <path>]... [--palette "#hex,#hex"] [--style <preset>] [--aspect 16:9] [--transparent] [--count 1-4] [--strip-bg [tolerance]] [--strip-bg-force] [--trim [threshold]] [--width <px>] [--height <px>] [--format webp|avif|png|jpeg] [--quality 1-100] [--max-kb <n>] [--no-blur]
+```
+
+`gen` JSON `data` shape (always uses `files[]`, even for `--count 1`):
+`{ provider, model, prompt, effectivePrompt, aspect, refs, postProcessed, files: [{ path, format, width, height, aspectRatio, inputBytes, bytes, savingsPercent, quality, budgetMet, blurDataURL? }] }`
+
+---
+
+## `imgcli prep`
+
+Zero-key local `sharp` pipeline with EXIF auto-orientation and lossless intermediates.
+
+1. Single or batch optimization (supports in-place overwrite when `input === output`; batch skips `.svg`/`.ico` into `skipped[]`; SVG input computes dynamic density 72-2400; `.svg` output exits 2):
+```bash
+imgcli prep <input> -o <output> [--width <px>] [--height <px>] [--fit cover|contain|inside|fill] [--aspect 16:9] [--crop x,y,w,h] [--trim [threshold]] [--strip-bg [tolerance]] [--strip-bg-force] [--flatten "#hex1,#hex2,#hex3"] [--format webp|avif|png|jpeg] [--quality 1-100] [--max-kb <n>] [--no-blur]
+imgcli prep <dir> --out-dir <dir> [--format webp] [--max-kb 180] [--no-blur]
+```
+Note: `--strip-bg` removes flat solid backdrops only. Complex backgrounds fail safely with exit code `2` (`STRIP_BG_NON_SOLID`) unless `--strip-bg-force` is passed. Cannot be combined with JPEG output.
+
+2. 7-file favicon & PWA suite (`--padding` range `0-0.4`):
+```bash
+imgcli prep favicon <input> -o <dir> [--bg "#ffffff"] [--padding 0.15]
+```
+JSON `data` shape: `{ input, outDir, files: [{ name, path, size, bytes }], htmlSnippet, manifestIcons }`.
+
+3. Static asset & reference audit:
+```bash
+imgcli prep audit <dir> [--max-kb 300] [--check-refs <srcDir>]
+```
+JSON `data` shape: `{ directory, scannedImages, totalBytes, errors, warnings, issues: [{ severity, code, file, message, hint? }] }`. Exits `1` when `errors > 0`.
+
+---
+
+## `imgcli config` & `imgcli skill`
+
+Allowed config keys: `defaultProvider`, `openai.apiKey`, `openai.baseUrl`, `openai.model`, `gemini.apiKey`, `gemini.baseUrl`, `gemini.model`, `openrouter.apiKey`, `openrouter.baseUrl`, `openrouter.model`, `pexels.apiKey`, `pexels.baseUrl`, `unsplash.apiKey`, `unsplash.baseUrl`.
+
+```bash
+imgcli config set <key> <value>
+imgcli config get <key>
+imgcli config list
+imgcli config doctor
+imgcli skill path
+imgcli skill show
+imgcli skill install [--target claude|codex|cursor|agents|all] [--scope project|global]
+```

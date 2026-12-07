@@ -1,0 +1,76 @@
+---
+import RecipeGallery from "../components/RecipeGallery.astro";
+import { AI_ART_RECIPES, GALLERY_RECIPES } from "../data/recipes";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Visual Recipe Gallery — 14 Open-Source CLI Recipes — Imgcli"
+  description="Browse all 14 built-in Imgcli Visual Recipes: 10 zero-key local OG, browser mockup, comparison, banner, and quote templates plus 4 BYOK AI art systems."
+  canonicalPath="/recipes"
+>
+  <section class="hero hero--centered" style="padding-bottom: 18px;">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="hero-dot" aria-hidden="true"></span>
+        <span>10 Zero-Key Local · 4 BYOK AI Art Systems</span>
+      </div>
+      <h1>
+        Visual Recipe <span class="serif-accent">Catalog.</span>
+      </h1>
+      <p class="hero-desc">
+        Every preview below was rendered directly by <code>@imgcli/cli</code>. Click any artwork to inspect its full resolution and CLI flags.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 16px;">
+    <div class="container">
+      <RecipeGallery recipes={GALLERY_RECIPES} showFilters={true} layout="grid" idPrefix="catalog" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">Deterministic Post-Processing</p>
+          <h2 class="section-title">BYOK AI Art Systems</h2>
+          <p class="section-sub">
+            Pair OpenAI, Gemini, or OpenRouter with original style anchors, pure <code>sharp</code> palette flattening, and crisp Satori typography overlays.
+          </p>
+        </div>
+        <a href="/docs/make" class="text-link">Flags &amp; options →</a>
+      </div>
+
+      <div class="matrix-grid matrix-grid--2">
+        {
+          AI_ART_RECIPES.map((art, idx) => (
+            <div class="matrix-cell">
+              <div>
+                <div class="matrix-top">
+                  <span class="matrix-index">0{idx + 1} · {art.dimensions}</span>
+                  <span class="matrix-cmd">{art.id}</span>
+                </div>
+                <h3><a href={`/recipes/${art.id}`} class="matrix-title-link">{art.name}</a></h3>
+                <p>{art.summary}</p>
+              </div>
+              <div class="art-cell-foot">
+                <a href={`/recipes/${art.id}`} class="art-post-link">{art.postProcess} →</a>
+                <button
+                  type="button"
+                  class="tile-copy-btn"
+                  data-copy={art.command}
+                  data-copy-label="Copy CLI"
+                  aria-label={`Copy ${art.id} command`}
+                >
+                  Copy CLI
+                </button>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

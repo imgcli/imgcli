@@ -1,0 +1,111 @@
+---
+import CodeBlock from "../../components/CodeBlock.astro";
+import { MOTION_TEMPLATES } from "../../data/motions";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+---
+
+<DocsLayout
+  title="imgcli motion & motions — Spring-Physics Motion Graphics & Video CLI — Imgcli"
+  description="Render 1280×720 spring-physics MP4, WebM, GIF, and zero-ffmpeg animated WebP motion graphics or export editable Remotion TSX components directly from the CLI."
+  canonicalPath="/docs/motion"
+>
+  <h1><code>imgcli motion</code> &amp; <code>imgcli motions</code></h1>
+  <p class="lead">
+    Render deterministic spring-physics motion graphics and launch videos locally in ~2 seconds — zero headless Chrome, zero API keys, with built-in Remotion TSX export.
+  </p>
+
+  <h2>Browse built-in motion templates</h2>
+  <CodeBlock
+    lang="bash"
+    code={`imgcli motions
+imgcli motions --category launch
+imgcli motions info motion-terminal`}
+  />
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Template ID</th>
+          <th>Resolution</th>
+          <th>Duration</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          MOTION_TEMPLATES.map((m) => (
+            <tr>
+              <td><a href={`/motion/${m.id}`}><code>{m.id}</code></a></td>
+              <td>{m.dimensions} @ {m.fps}fps</td>
+              <td>{m.durationSec}s</td>
+              <td>{m.summary}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Render MP4, WebM, GIF, or zero-ffmpeg animated WebP</h2>
+  <CodeBlock
+    lang="bash"
+    code={`# H.264 MP4 (+faststart, plays on web, X/Twitter, Slack, iOS) + poster image
+imgcli motion motion-launch \\
+  --brand "Imgcli" \\
+  --title "Premium Visual Assets for AI Agents" \\
+  --subtitle "Create images, motion graphics, and videos with your AI agent." \\
+  --cmd "npm install -g @imgcli/cli" \\
+  --poster public/motion/launch.webp \\
+  -o public/motion/launch.mp4
+
+# Zero-ffmpeg animated WebP (uses native sharp encoder)
+imgcli motion motion-metrics \\
+  --title "Zero headless Chrome. Studio speed." \\
+  --stats "182ms|OG render,19|Recipes,0|Browsers,100%|MIT" \\
+  -o metrics.webp`}
+  />
+
+  <h2>Export editable Remotion components</h2>
+  <p>
+    Pass <code>--export-remotion &lt;path.tsx&gt;</code> to generate a clean standalone React component using <code>useCurrentFrame</code>, <code>useVideoConfig</code>, <code>spring</code>, and <code>interpolate</code> pre-populated with your exact CLI options:
+  </p>
+  <CodeBlock
+    lang="bash"
+    code={`imgcli motion motion-changelog \\
+  --release "v1.0.0" \\
+  --title "Images & Motion Graphics CLI" \\
+  --bullets "14 image recipes|5 motion templates|Remotion TSX export" \\
+  --export-remotion src/remotion/ReleaseClip.tsx \\
+  -o release.mp4`}
+  />
+
+  <h2>Global motion flags</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Flag</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>-o, --output &lt;path&gt;</code></td><td>Output file path (<code>.mp4</code>, <code>.webm</code>, <code>.gif</code>, <code>.webp</code>).</td></tr>
+        <tr><td><code>--format &lt;fmt&gt;</code></td><td>Explicit encoder override: <code>mp4 | webm | gif | webp</code>.</td></tr>
+        <tr><td><code>--fps &lt;n&gt;</code></td><td>Frames per second (5–60, default 30).</td></tr>
+        <tr><td><code>--duration &lt;sec&gt;</code></td><td>Duration in seconds (0.5–20).</td></tr>
+        <tr><td><code>--width / --height &lt;px&gt;</code></td><td>Even pixel dimensions (320–3840 × 240–2160).</td></tr>
+        <tr><td><code>--poster &lt;path&gt;</code></td><td>Also save the peak hero frame as a crisp WebP/PNG poster.</td></tr>
+        <tr><td><code>--export-remotion &lt;path&gt;</code></td><td>Write a drop-in Remotion <code>.tsx</code> component alongside the video.</td></tr>
+        <tr><td><code>--font &lt;path&gt;</code></td><td>Custom TTF/OTF/WOFF font file.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Output encoders</h2>
+  <ul>
+    <li><strong><code>.webp</code></strong>: Encoded natively in <code>sharp</code> (multi-frame animated WebP) with zero external binaries.</li>
+    <li><strong><code>.mp4</code></strong>: Encoded via local <code>ffmpeg</code> (<code>libx264 -pix_fmt yuv420p -movflags +faststart</code>) piped directly over raw RGBA stdin with zero temp PNG disk I/O.</li>
+    <li><strong><code>.webm</code> / <code>.gif</code></strong>: Encoded via local <code>ffmpeg</code> (<code>libvpx-vp9</code> or two-pass <code>palettegen/paletteuse</code>).</li>
+  </ul>
+</DocsLayout>

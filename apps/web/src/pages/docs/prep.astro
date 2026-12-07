@@ -1,0 +1,90 @@
+---
+import CodeBlock from "../../components/CodeBlock.astro";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+
+const prepExamples = `# Optimize single file with smart 16:9 crop, KB budget, and blurDataURL
+imgcli prep raw-hero.png -o public/images/hero.webp --aspect 16:9 --width 1600 --max-kb 180
+
+# Batch-compress a directory (skips .svg and .ico automatically)
+imgcli prep raw-assets/ --out-dir public/images --format webp --max-kb 180 --no-blur
+
+# Strip a flat solid backdrop from an icon or sticker
+imgcli prep badge.png -o public/images/badge.webp --strip-bg --trim
+
+# Generate 7-file favicon & PWA icon suite
+imgcli prep favicon logo.svg -o public --bg "#171923" --padding 0.15
+
+# Audit public assets and verify static /images/... references in src
+imgcli prep audit public --max-kb 300 --check-refs src`;
+---
+
+<DocsLayout
+  title="imgcli prep — Local Image Optimization, Favicons & Audit — Imgcli"
+  description="Compress WebP/AVIF under --max-kb budgets, generate blurDataURL, strip solid backdrops, build 7-file favicons, and audit image refs locally."
+  canonicalPath="/docs/prep"
+>
+  <h1><code>imgcli prep</code></h1>
+  <p class="lead">
+    Zero-API-key local optimization, solid-backdrop removal, favicon generation, and static asset auditing powered by <code>sharp</code>.
+  </p>
+
+  <CodeBlock title="examples" code={prepExamples} />
+
+  <h2>Optimization &amp; <code>--max-kb</code> Budget Search</h2>
+  <ul>
+    <li>Applies EXIF auto-orientation and keeps intermediate transforms lossless before final encoding to <code>webp</code>, <code>avif</code>, <code>png</code>, or <code>jpeg</code>.</li>
+    <li><code>--max-kb</code> runs a bounded 6-step quality search (AVIF uses <code>effort: 4</code>). If the image still exceeds the budget at minimum quality, Imgcli writes the smallest file and reports <code>budgetMet: false</code> with a <code>MAX_KB_UNREACHABLE</code> warning.</li>
+    <li>Supports atomic in-place overwrites when <code>input === output</code>.</li>
+    <li>Generates a 10 px WebP <code>blurDataURL</code> (<code>&lt; 1 KB</code>) by default; disable with <code>--no-blur</code> during large batches.</li>
+    <li>Single-file SVG inputs compute dynamic rasterization density (<code>72–2400 DPI</code>) respecting explicit width/height attributes. Writing to <code>.svg</code> exits with code <code>2</code>. Batch mode skips <code>.svg</code> and <code>.ico</code> into <code>skipped[]</code>.</li>
+  </ul>
+
+  <h2>Options (<code>imgcli prep &lt;input&gt;</code>)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Flag</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>-o, --output &lt;path&gt;</code></td><td>Output file path (allows atomic in-place overwrite when equal to input).</td></tr>
+        <tr><td><code>--out-dir &lt;dir&gt;</code></td><td>Batch output directory for a folder of raster images (skips <code>.svg</code>/<code>.ico</code>).</td></tr>
+        <tr><td><code>--width &lt;px&gt;</code>, <code>--height &lt;px&gt;</code></td><td>Target resize dimensions in pixels.</td></tr>
+        <tr><td><code>--fit &lt;mode&gt;</code></td><td>Resize fit mode: <code>cover</code>, <code>contain</code>, <code>inside</code> (default), or <code>fill</code>.</td></tr>
+        <tr><td><code>--aspect &lt;W:H&gt;</code></td><td>Smart attention crop to target aspect ratio before resizing.</td></tr>
+        <tr><td><code>--crop &lt;x,y,w,h&gt;</code></td><td>Exact pixel rectangle crop.</td></tr>
+        <tr><td><code>--trim [threshold]</code></td><td>Trim uniform outer whitespace (optional threshold <code>0–255</code>).</td></tr>
+        <tr><td><code>--strip-bg [tolerance]</code></td><td>Remove flat solid backdrop (optional tolerance <code>0–255</code>, default <code>28</code>).</td></tr>
+        <tr><td><code>--strip-bg-force</code></td><td>Bypass the non-solid backdrop safety check.</td></tr>
+        <tr><td><code>--flatten &lt;hex,...&gt;</code></td><td>Deterministically quantize raster pixels onto an exact 2+ hex brand/editorial palette while preserving anti-aliased edges.</td></tr>
+        <tr><td><code>--format &lt;fmt&gt;</code>, <code>--quality &lt;1-100&gt;</code></td><td>Output format (<code>webp|avif|png|jpeg</code>) and encoder quality.</td></tr>
+        <tr><td><code>--max-kb &lt;n&gt;</code>, <code>--no-blur</code></td><td>Target max file size in KB and flag to omit <code>blurDataURL</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Solid-Backdrop Removal (<code>--strip-bg</code>)</h2>
+  <div class="callout">
+    <strong>Scope guardrail:</strong> <code>--strip-bg [tolerance]</code> is designed strictly for flat solid backdrops (icons, stickers, flat illustrations), not complex photo matting. Non-uniform or photographic borders fail safely with exit code <code>2</code> (<code>STRIP_BG_NON_SOLID</code>) unless <code>--strip-bg-force</code> is passed. Already-transparent images are skipped idempotently, and JPEG output is rejected.
+  </div>
+
+  <h2><code>imgcli prep favicon &lt;input&gt; -o &lt;dir&gt;</code></h2>
+  <p>Produces a complete 7-file suite plus ready-to-paste HTML <code>&lt;link&gt;</code> tags and <code>manifestIcons</code> JSON (<code>--bg</code> default <code>#ffffff</code>, <code>--padding</code> <code>0–0.4</code> default <code>0.15</code>):</p>
+  <ul>
+    <li><code>favicon.ico</code> (multi-size 16×16, 32×32, 48×48 PNG-in-ICO packed without external tools)</li>
+    <li><code>favicon-16x16.png</code>, <code>favicon-32x32.png</code>, <code>apple-touch-icon.png</code> (180×180)</li>
+    <li><code>icon-192.png</code>, <code>icon-512.png</code>, and <code>icon-maskable-512.png</code></li>
+  </ul>
+
+  <h2><code>imgcli prep audit &lt;dir&gt;</code></h2>
+  <p>
+    Recursively validates static images for 0-byte or truncated/corrupt files, invalid SVG/ICO headers, oversized rasters exceeding{" "}
+    <code>--max-kb</code> (default <code>300</code>), and non-1.91:1 OG images (<code>og.*</code> / <code>*-og.*</code> / <code>*opengraph*</code>).
+  </p>
+  <p>
+    With <code>--check-refs &lt;srcDir&gt;</code>, scans code &amp; CSS files for static local image paths starting with{" "}
+    <code>/</code> (skipping dynamic <code>{"${...}"}</code> templates, <code>http(s)://</code>, and <code>data:</code>) and exits with code <code>1</code> whenever any error-level issue is detected.
+  </p>
+</DocsLayout>

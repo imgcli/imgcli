@@ -1,0 +1,106 @@
+---
+import CodeBlock from "../../components/CodeBlock.astro";
+import { GUIDES } from "../../data/guides";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+
+const guide = GUIDES.find((g) => g.slug === "ai-coding-agent-images")!;
+
+const faqs = [
+  {
+    q: "Why do AI coding agents struggle with web images out of the box?",
+    a: "Without a deterministic image CLI, coding agents either hallucinate broken Unsplash URLs, hand-code crude multi-path inline SVGs, or leave empty placeholder boxes. Imgcli gives agents a local, inspectable JSON CLI with 10 zero-key visual recipes plus stock, BYOK AI art, and broken-ref audits.",
+  },
+  {
+    q: "Which coding agents support imgcli skill install?",
+    a: "`imgcli skill install --target all` writes the bundled `SKILL.md` cleanly for Claude Code (`~/.claude/skills/imgcli`), Codex (`~/.codex/skills/imgcli`), Cursor, and `.agents/skills/imgcli`.",
+  },
+  {
+    q: "Does the agent get structured output instead of messy ANSI logs?",
+    a: "Yes. Whenever stdout is not a TTY (or `--json` is passed), every Imgcli command emits a stable JSON envelope `{ ok, command, data, warnings }` with deterministic exit codes (0 success, 2 validation, 3 auth, 4 provider, 5 audit failure).",
+  },
+];
+---
+
+<GuideLayout
+  guide={guide}
+  ogImage="/gallery/og-terminal.webp"
+  ogImageAlt="Developer terminal card showing Imgcli visual recipe output for AI coding agents"
+  faqs={faqs}
+>
+  <h2>The missing link in AI coding agent workflows</h2>
+  <p>
+    Coding agents like Claude Code, OpenAI Codex, and Cursor now write production React, Astro, and Next.js layouts in seconds — until a page needs an Open Graph card, a framed browser screenshot, an editorial blog illustration, a favicon suite, or a verified stock photo.
+  </p>
+  <p>
+    Imgcli gives your agent a single deterministic fulfillment toolbox that never hallucinates URLs and verifies every file written to <code>public/</code>.
+  </p>
+
+  <h2>1. Install the CLI and bundled <code>SKILL.md</code></h2>
+  <CodeBlock
+    lang="bash"
+    code={`npm install -g @imgcli/cli
+imgcli skill install --target all`}
+  />
+  <p>
+    Once installed, your coding agent knows how to discover recipes via <code>imgcli recipes list --json</code>, inspect required flags with <code>imgcli recipes info &lt;id&gt;</code>, and verify outputs before finishing a task.
+  </p>
+
+  <h2>2. Lock project visual rules in <code>imgcli.json</code></h2>
+  <p>
+    Commit a lightweight <code>imgcli.json</code> (zero secrets allowed — Imgcli rejects secret keys in project files) so every agent session respects your brand name, output directory, format, and style preset:
+  </p>
+  <CodeBlock
+    lang="bash"
+    code={`imgcli init --brand "Acme" --style editorial-photo --output-dir public/images`}
+  />
+
+  <h2>3. How an agent fulfills a complete landing page</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Asset Needed</th>
+          <th>Agent Command</th>
+          <th>API Key Required?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1200×630 Open Graph card</td>
+          <td><code>imgcli make og-ambient --title "..." -o public/og.png</code></td>
+          <td>No (0-key offline)</td>
+        </tr>
+        <tr>
+          <td>Framed product screenshot</td>
+          <td><code>imgcli make shot-browser --input raw.png -o public/hero.webp</code></td>
+          <td>No (0-key offline)</td>
+        </tr>
+        <tr>
+          <td>7-file favicon suite</td>
+          <td><code>imgcli prep favicon brand/logo.svg --out public</code></td>
+          <td>No (0-key offline)</td>
+        </tr>
+        <tr>
+          <td>Commercial stock photo</td>
+          <td><code>imgcli stock "minimal workspace" -o public/photo.webp</code></td>
+          <td>No (Openverse) or BYOK</td>
+        </tr>
+        <tr>
+          <td>Palette-locked editorial art</td>
+          <td><code>imgcli make art-warm-ink --prompt "..." -o public/art.webp</code></td>
+          <td>BYOK (OpenAI/Gemini/OpenRouter)</td>
+        </tr>
+        <tr>
+          <td>Pre-commit asset verification</td>
+          <td><code>imgcli prep audit public --max-kb 250 --check-refs src</code></td>
+          <td>No (0-key offline)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Explore the full agent integration contract (JSON envelopes, exit codes, and machine-readable <code>llms.txt</code>) on the{" "}
+    <a href="/docs/agents">AI Agent integration docs</a>.
+  </p>
+</GuideLayout>

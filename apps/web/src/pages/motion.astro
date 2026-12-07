@@ -1,0 +1,101 @@
+---
+import { MOTION_TEMPLATES } from "../data/motions";
+import Layout from "../layouts/Layout.astro";
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://imgcli.com/" },
+    { "@type": "ListItem", position: 2, name: "Motion Graphics", item: "https://imgcli.com/motion" },
+  ],
+};
+---
+
+<Layout
+  title="Motion Graphics & Programmatic Video CLI Templates (MP4 & Remotion) | Imgcli"
+  description="Browse 5 open-source spring-physics motion graphics and video templates for AI agents and developers. Render 1280×720 H.264 MP4, WebM, GIF, zero-ffmpeg animated WebP, or export Remotion TSX."
+  canonicalPath="/motion"
+  ogImage="/motion/motion-launch.webp"
+  ogImageAlt="Imgcli spring-physics motion graphics and video templates rendered from the CLI"
+  extraJsonLd={breadcrumbLd}
+>
+  <section class="hero hero--centered" style="padding-bottom: 24px;">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="hero-dot" aria-hidden="true"></span>
+        <span>Zero Headless Browser · MP4 · WebM · GIF · Animated WebP · Remotion TSX</span>
+      </div>
+      <h1>
+        Motion Graphics &amp; <span class="serif-accent">Video CLI.</span>
+      </h1>
+      <p class="hero-desc">
+        Every looping clip below was rendered locally in ~2 seconds by <code>imgcli motion</code>. Click any template for full flags, CI scripts, and Remotion component export.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 12px;">
+    <div class="container">
+      <div class="motion-grid motion-grid--2">
+        {
+          MOTION_TEMPLATES.map((item) => (
+            <article class="motion-tile">
+              <a href={`/motion/${item.id}`} class="motion-frame" aria-label={`Inspect ${item.name}`}>
+                <video
+                  src={item.video}
+                  poster={item.poster}
+                  width={item.width}
+                  height={item.height}
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                />
+                <span class="motion-badge" aria-hidden="true">
+                  <span class="motion-dot" />
+                  {item.dimensions} · {item.durationSec}s MP4
+                </span>
+              </a>
+              <div class="tile-footer">
+                <div class="tile-meta">
+                  <a href={`/motion/${item.id}`} class="tile-title-link">{item.name}</a>
+                  <div class="tile-sub">
+                    {item.id} · {item.fps}fps · 0-key · Remotion TSX
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="tile-copy-btn"
+                  data-copy={item.command}
+                  data-copy-label="Copy CLI"
+                  aria-label={`Copy ${item.id} command`}
+                >
+                  Copy CLI
+                </button>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="agent-banner">
+        <div>
+          <div class="agent-banner-eyebrow">Remotion Compatible</div>
+          <h2>Need custom scenes in Remotion?</h2>
+          <p>
+            Append <code>--export-remotion src/remotion/Clip.tsx</code> to any <code>imgcli motion</code> command to scaffold a clean React component pre-filled with your exact props.
+          </p>
+        </div>
+        <a href="/guides/motion-graphics-cli-remotion" class="btn-primary" style="background: #ffffff; color: #111319; border-color: #ffffff;">
+          Read Motion &amp; Remotion Guide →
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

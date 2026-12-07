@@ -1,0 +1,232 @@
+---
+import CodeBlock from "../../components/CodeBlock.astro";
+import { MOTION_TEMPLATES, type MotionEntry } from "../../data/motions";
+import Layout from "../../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return MOTION_TEMPLATES.map((template) => ({
+    params: { id: template.id },
+    props: { template },
+  }));
+}
+
+interface Props {
+  template: MotionEntry;
+}
+
+const { template } = Astro.props;
+const byId = new Map(MOTION_TEMPLATES.map((m) => [m.id, m]));
+const related = template.relatedIds
+  .map((id) => byId.get(id))
+  .filter((m): m is MotionEntry => Boolean(m));
+
+const canonicalPath = `/motion/${template.id}`;
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://imgcli.com/" },
+    { "@type": "ListItem", position: 2, name: "Motion Graphics", item: "https://imgcli.com/motion" },
+    { "@type": "ListItem", position: 3, name: template.name, item: `https://imgcli.com${canonicalPath}` },
+  ],
+};
+
+const videoLd = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: `${template.name} (${template.id})`,
+  description: template.seoDescription,
+  thumbnailUrl: `https://imgcli.com${template.poster}`,
+  contentUrl: `https://imgcli.com${template.video}`,
+  embedUrl: `https://imgcli.com${canonicalPath}`,
+  uploadDate: "2026-12-07",
+  duration: `PT${Math.round(template.durationSec)}S`,
+  encodingFormat: "video/mp4",
+  width: template.width,
+  height: template.height,
+  creator: { "@type": "Organization", name: "Imgcli", url: "https://imgcli.com" },
+};
+
+const inspectCmd = `imgcli motions info ${template.id}`;
+---
+
+<Layout
+  title={template.seoTitle}
+  description={template.seoDescription}
+  canonicalPath={canonicalPath}
+  ogImage={template.poster}
+  ogImageAlt={template.alt}
+  ogType="article"
+  extraJsonLd={[breadcrumbLd, videoLd]}
+>
+  <article class="detail-page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/motion">Motion</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{template.id}</span>
+      </nav>
+
+      <header class="detail-header">
+        <div class="detail-badges">
+          <span class="badge-pill">{template.id}</span>
+          <span class="badge-pill">local · 0-key</span>
+          <span class="badge-pill">{template.dimensions} · {template.fps}fps · {template.durationSec}s</span>
+        </div>
+        <h1>{template.seoH1}</h1>
+        <p class="detail-lead">{template.seoDescription}</p>
+      </header>
+
+      <div class="detail-showcase">
+        <div class="detail-canvas">
+          <video
+            src={template.video}
+            poster={template.poster}
+            width={template.width}
+            height={template.height}
+            autoplay
+            loop
+            muted
+            controls
+            playsinline
+            preload="metadata"
+            aria-label={template.alt}
+          />
+        </div>
+
+        <div class="stage-dock">
+          <div class="stage-cmd-wrap">
+            <span class="stage-prompt" aria-hidden="true">$</span>
+            <code>{template.command}</code>
+          </div>
+          <button
+            type="button"
+            class="dock-copy-btn"
+            data-copy={template.command}
+            data-copy-label="Copy"
+            aria-label={`Copy ${template.id} command`}
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <div class="detail-columns">
+        <div class="prose detail-main">
+          <h2>When to use <code>{template.id}</code></h2>
+          <ul>
+            {template.useCases.map((u) => <li>{u}</li>)}
+          </ul>
+
+          <h2>Parameters &amp; CLI flags</h2>
+          <p>
+            Inspect this template locally with <code>{inspectCmd}</code>. All{" "}
+            <a href="/docs/motion">global motion flags</a> (<code>--format mp4|webm|gif|webp</code>,{" "}
+            <code>--fps</code>, <code>--duration</code>, <code>--poster</code>, <code>--export-remotion</code>) apply automatically.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Flag</th>
+                  <th>Default</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  template.params.map((p) => (
+                    <tr>
+                      <td>
+                        <code>{p.flag}</code>
+                        {p.required && <span class="req-tag">required</span>}
+                      </td>
+                      <td>{p.defaultValue ? <code>{p.defaultValue}</code> : "—"}</td>
+                      <td>{p.description}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <h2>CI &amp; automation workflow</h2>
+          <CodeBlock lang="bash" code={template.ciSnippet} />
+
+          <h2>Export as an editable Remotion component</h2>
+          <p>
+            Need to combine this clip with voiceovers, transitions, or custom scenes in Remotion? Export standalone React source with one flag:
+          </p>
+          <CodeBlock lang="bash" code={template.remotionSnippet} />
+          <p>
+            Read the complete playbook:{" "}
+            <a href="/guides/motion-graphics-cli-remotion">Create Programmatic Motion Graphics &amp; Remotion Components from the CLI →</a>
+          </p>
+        </div>
+
+        <aside class="detail-aside">
+          <div class="aside-card">
+            <div class="aside-title">Motion Specs</div>
+            <dl class="spec-list">
+              <div>
+                <dt>Template ID</dt>
+                <dd><code>{template.id}</code></dd>
+              </div>
+              <div>
+                <dt>Resolution</dt>
+                <dd>{template.dimensions} (16:9 HD)</dd>
+              </div>
+              <div>
+                <dt>Output Formats</dt>
+                <dd>MP4 (H.264), WebM, GIF, zero-ffmpeg animated WebP</dd>
+              </div>
+              <div>
+                <dt>API Keys / Browser</dt>
+                <dd>None (100% offline local)</dd>
+              </div>
+              <div>
+                <dt>Remotion Support</dt>
+                <dd><code>--export-remotion &lt;file.tsx&gt;</code></dd>
+              </div>
+            </dl>
+            <div class="aside-actions">
+              <a href="/docs/motion" class="btn-primary" style="width: 100%;">Full motion reference</a>
+              <a href="/motion" class="btn-secondary" style="width: 100%;">All 5 motion templates</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="section" style="padding-top: 48px;">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">Keep Exploring</p>
+            <h2 class="section-title">Related motion templates</h2>
+          </div>
+          <a href="/motion" class="text-link">Browse all motion clips →</a>
+        </div>
+
+        <div class="matrix-grid matrix-grid--3">
+          {
+            related.map((item) => (
+              <a href={`/motion/${item.id}`} class="matrix-cell">
+                <div>
+                  <div class="matrix-top">
+                    <span class="matrix-index">{item.dimensions} · {item.durationSec}s</span>
+                    <span class="matrix-cmd">{item.id}</span>
+                  </div>
+                  <h3>{item.name}</h3>
+                  <p>{item.summary}</p>
+                </div>
+                <span class="matrix-link">View video template →</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </article>
+</Layout>

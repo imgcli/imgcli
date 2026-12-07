@@ -1,0 +1,91 @@
+---
+import CodeBlock from "../../components/CodeBlock.astro";
+import { GUIDES } from "../../data/guides";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+
+const guide = GUIDES.find((g) => g.slug === "favicon-generator-cli")!;
+
+const faqs = [
+  {
+    q: "Which favicon files does a modern website actually need in 2026?",
+    a: "Seven files cover every modern browser, iOS home screen, Android PWA, and legacy crawler cleanly: `favicon.ico` (embedded 16/32/48px), `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png`, and `icon-maskable-512.png`.",
+  },
+  {
+    q: "Can imgcli prep favicon accept an SVG logo directly?",
+    a: "Yes. Pass any square SVG or high-resolution PNG (`>= 512×512`) and sharp rasterizes crisp supersampled PNGs plus a valid multi-entry `favicon.ico` completely offline.",
+  },
+  {
+    q: "What is the maskable icon safe zone?",
+    a: "Android adaptive icons crop maskable icons into circles, squircles, or rounded squares. `imgcli prep favicon` automatically scales the logo inside an ~80% centered safe zone on `icon-maskable-512.png` over your `--bg` color so corners never get clipped.",
+  },
+];
+---
+
+<GuideLayout guide={guide} faqs={faqs}>
+  <h2>Stop uploading your brand mark to ad-filled favicon websites</h2>
+  <p>
+    Generating favicons manually usually means uploading a logo to a web generator, downloading a 25-file zip filled with obsolete Windows 8 tile XMLs, and hand-editing paths.
+  </p>
+  <p>
+    <code>imgcli prep favicon</code> generates the exact modern 7-file favicon and PWA icon suite locally from your source SVG or PNG in under a second.
+  </p>
+
+  <h2>1. Generate all 7 icons from one source logo</h2>
+  <CodeBlock
+    lang="bash"
+    code={`imgcli prep favicon brand/logo.svg --out public --bg "#111216"`}
+  />
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Generated File</th>
+          <th>Dimensions</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>favicon.ico</code></td><td>16, 32, 48px multi-entry</td><td>Browsers, bookmarks, legacy crawlers</td></tr>
+        <tr><td><code>favicon-16x16.png</code></td><td>16×16</td><td>Tab icon fallback</td></tr>
+        <tr><td><code>favicon-32x32.png</code></td><td>32×32</td><td>High-DPI browser tabs</td></tr>
+        <tr><td><code>apple-touch-icon.png</code></td><td>180×180</td><td>iOS / iPadOS Home Screen</td></tr>
+        <tr><td><code>icon-192.png</code></td><td>192×192</td><td>Android &amp; PWA standard icon</td></tr>
+        <tr><td><code>icon-512.png</code></td><td>512×512</td><td>PWA splash &amp; install dialog</td></tr>
+        <tr><td><code>icon-maskable-512.png</code></td><td>512×512 (80% safe zone)</td><td>Android adaptive maskable icon</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. Add the minimal HTML <code>&lt;head&gt;</code> tags</h2>
+  <CodeBlock
+    lang="html"
+    code={`<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />`}
+  />
+
+  <h2>3. Add <code>public/manifest.webmanifest</code></h2>
+  <CodeBlock
+    lang="json"
+    code={`{
+  "name": "My App",
+  "short_name": "MyApp",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafaf8",
+  "theme_color": "#111216",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}`}
+  />
+  <p>
+    Need full flag details or JSON output for CI? Read the{" "}
+    <a href="/docs/prep"><code>imgcli prep</code> documentation</a>.
+  </p>
+</GuideLayout>

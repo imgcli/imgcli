@@ -1,0 +1,566 @@
+---
+import RecipeGallery from "../components/RecipeGallery.astro";
+import { GUIDES } from "../data/guides";
+import { MOTION_TEMPLATES } from "../data/motions";
+import { GALLERY_RECIPES } from "../data/recipes";
+import Layout from "../layouts/Layout.astro";
+
+const recipeById = new Map(GALLERY_RECIPES.map((r) => [r.id, r]));
+const motionById = new Map(MOTION_TEMPLATES.map((m) => [m.id, m]));
+
+interface StageItem {
+  id: string;
+  tabLabel: string;
+  kind: "video" | "image";
+  src: string;
+  poster?: string;
+  alt: string;
+  width: number;
+  height: number;
+  meta: string;
+  href: string;
+  command: string;
+}
+
+const stageItems: StageItem[] = [
+  (() => {
+    const m = motionById.get("motion-launch")!;
+    return {
+      id: m.id,
+      tabLabel: "Launch Video",
+      kind: "video" as const,
+      src: m.video,
+      poster: m.poster,
+      alt: m.alt,
+      width: m.width,
+      height: m.height,
+      meta: `motion · mp4 · ${m.dimensions}`,
+      href: `/motion/${m.id}`,
+      command: m.command,
+    };
+  })(),
+  (() => {
+    const m = motionById.get("motion-terminal")!;
+    return {
+      id: m.id,
+      tabLabel: "Terminal Video",
+      kind: "video" as const,
+      src: m.video,
+      poster: m.poster,
+      alt: m.alt,
+      width: m.width,
+      height: m.height,
+      meta: `motion · mp4 · ${m.dimensions}`,
+      href: `/motion/${m.id}`,
+      command: m.command,
+    };
+  })(),
+  (() => {
+    const m = motionById.get("motion-metrics")!;
+    return {
+      id: m.id,
+      tabLabel: "KPI Motion",
+      kind: "video" as const,
+      src: m.video,
+      poster: m.poster,
+      alt: m.alt,
+      width: m.width,
+      height: m.height,
+      meta: `motion · mp4 · ${m.dimensions}`,
+      href: `/motion/${m.id}`,
+      command: m.command,
+    };
+  })(),
+  (() => {
+    const r = recipeById.get("shot-browser")!;
+    return {
+      id: r.id,
+      tabLabel: "Browser Mockup",
+      kind: "image" as const,
+      src: r.image,
+      alt: r.alt,
+      width: r.width,
+      height: r.height,
+      meta: `image · 0-key · ${r.dimensions}`,
+      href: `/recipes/${r.id}`,
+      command: r.command,
+    };
+  })(),
+  (() => {
+    const r = recipeById.get("og-editorial")!;
+    return {
+      id: r.id,
+      tabLabel: "Editorial OG",
+      kind: "image" as const,
+      src: r.image,
+      alt: r.alt,
+      width: r.width,
+      height: r.height,
+      meta: `image · 0-key · ${r.dimensions}`,
+      href: `/recipes/${r.id}`,
+      command: r.command,
+    };
+  })(),
+  (() => {
+    const r = recipeById.get("art-warm-ink")!;
+    return {
+      id: r.id,
+      tabLabel: "Warm Ink Art",
+      kind: "image" as const,
+      src: r.image,
+      alt: r.alt,
+      width: r.width,
+      height: r.height,
+      meta: `ai art · BYOK · ${r.dimensions}`,
+      href: `/recipes/${r.id}`,
+      command: r.command,
+    };
+  })(),
+];
+
+const initialStage = stageItems[0]!;
+
+const featuredMotions = [
+  motionById.get("motion-terminal")!,
+  motionById.get("motion-metrics")!,
+  motionById.get("motion-browser")!,
+];
+
+const bentoIds = [
+  "og-editorial",
+  "og-ambient",
+  "og-terminal",
+  "banner-repo",
+  "card-changelog",
+  "shot-compare",
+  "art-warm-ink",
+];
+const bentoRecipes = bentoIds
+  .map((id) => recipeById.get(id))
+  .filter((r): r is NonNullable<typeof r> => Boolean(r));
+
+const homeFaqs = [
+  {
+    q: "How does Imgcli render motion graphics and videos without headless Chrome?",
+    a: "Imgcli uses a deterministic spring-physics frame renderer built on Satori, bundled OFL fonts, and sharp. It renders 1280×720 HD frames in parallel batches in ~2 seconds and encodes H.264 MP4, WebM, or GIF via local ffmpeg — or zero-dependency animated WebP natively via sharp when ffmpeg is absent.",
+  },
+  {
+    q: "Can Imgcli export Remotion React components for custom editing?",
+    a: "Yes. Pass `--export-remotion src/remotion/MyClip.tsx` to any `imgcli motion` command to generate a clean, self-contained Remotion TSX component using `useCurrentFrame`, `useVideoConfig`, `spring`, and `interpolate` pre-filled with your exact props.",
+  },
+  {
+    q: "Which visual assets work completely offline with zero API keys?",
+    a: "All 5 motion graphics templates (`imgcli motion`), all 10 local image recipes (`imgcli make` OG cards, browser mockups, comparisons, repo banners, changelog & quote cards), local WebP/AVIF `--max-kb` optimization, 7-file favicons, broken-ref audits, and Openverse stock search work with zero API keys.",
+  },
+  {
+    q: "How do I connect Imgcli to Claude Code, Codex, or Cursor?",
+    a: "Run `imgcli skill install --target all` to install the bundled `SKILL.md`. Every command outputs structured JSON envelopes automatically when stdout is non-TTY, letting your AI coding agent create images, motion graphics, and videos deterministically.",
+  },
+];
+
+const homeJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Imgcli",
+    url: "https://imgcli.com/",
+    description:
+      "Premium Visual Assets for AI Agents — create images, motion graphics, and videos with your AI agent.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: homeFaqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+
+<Layout
+  title="AI Image, Motion & Video CLI for AI Agents | Imgcli"
+  description="Premium Visual Assets for AI Agents. Create deterministic images, spring-physics motion graphics, MP4 videos, Remotion components, stock photos, and WebP/AVIF budgets from one open-source CLI."
+  canonicalPath="/"
+  extraJsonLd={homeJsonLd}
+>
+  <section class="hero hero--centered">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="hero-dot" aria-hidden="true"></span>
+        <span>Open-Source CLI · Images · Motion Graphics · Videos</span>
+      </div>
+      <h1>
+        Premium Visual Assets
+        <br />
+        for <span class="serif-accent">AI Agents.</span>
+      </h1>
+      <p class="hero-desc">
+        Create images, motion graphics, and videos with your AI agent.
+      </p>
+
+      <div class="install-row">
+        <div class="install-pill">
+          <code><span class="prompt-dollar">$</span>npm install -g @imgcli/cli</code>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy="npm install -g @imgcli/cli"
+            data-copy-label="Copy"
+            aria-label="Copy install command"
+          >
+            Copy
+          </button>
+        </div>
+        <a href="/motion" class="btn-primary">Explore Motion &amp; Video</a>
+        <a href="/recipes" class="btn-secondary">14 Image Recipes</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage-section" aria-label="Interactive motion and image studio preview">
+    <div class="container">
+      <div class="studio-stage" id="hero-stage">
+        <div class="stage-bar">
+          <div class="stage-tabs" role="tablist" aria-label="Featured visual assets">
+            {
+              stageItems.map((item, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  class="stage-tab"
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  data-stage-tab={JSON.stringify(item)}
+                >
+                  {item.tabLabel}
+                </button>
+              ))
+            }
+          </div>
+          <a href={initialStage.href} class="stage-meta stage-meta-link" data-stage-meta>
+            {initialStage.meta} ↗
+          </a>
+        </div>
+
+        <div class="stage-canvas">
+          <video
+            src={initialStage.src}
+            poster={initialStage.poster}
+            width={initialStage.width}
+            height={initialStage.height}
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+            aria-label={initialStage.alt}
+            data-stage-video
+          />
+          <img
+            src="/gallery/shot-browser.webp"
+            alt=""
+            width="1600"
+            height="1000"
+            decoding="async"
+            hidden
+            data-stage-img
+          />
+        </div>
+
+        <div class="stage-dock">
+          <div class="stage-cmd-wrap">
+            <span class="stage-prompt" aria-hidden="true">$</span>
+            <code data-stage-cmd>{initialStage.command}</code>
+          </div>
+          <button
+            type="button"
+            class="dock-copy-btn"
+            data-copy={initialStage.command}
+            data-copy-label="Copy"
+            data-stage-copy
+            aria-label="Copy active CLI command"
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">Motion Graphics &amp; Videos</p>
+          <h2 class="section-title">Spring-physics video rendered by <code>imgcli motion</code></h2>
+          <p class="section-sub">
+            Export 1280×720 H.264 MP4, WebM, GIF, zero-ffmpeg animated WebP, or editable Remotion <code>.tsx</code> components.
+          </p>
+        </div>
+        <a href="/motion" class="text-link">All 5 motion templates →</a>
+      </div>
+
+      <div class="motion-grid">
+        {
+          featuredMotions.map((item) => (
+            <article class="motion-tile">
+              <a href={`/motion/${item.id}`} class="motion-frame" aria-label={`Inspect ${item.name}`}>
+                <video
+                  src={item.video}
+                  poster={item.poster}
+                  width={item.width}
+                  height={item.height}
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                />
+                <span class="motion-badge" aria-hidden="true">
+                  <span class="motion-dot" />
+                  MP4 · {item.durationSec}s
+                </span>
+              </a>
+              <div class="tile-footer">
+                <div class="tile-meta">
+                  <a href={`/motion/${item.id}`} class="tile-title-link">{item.name}</a>
+                  <div class="tile-sub">
+                    {item.id} · {item.dimensions} · 0-key
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="tile-copy-btn"
+                  data-copy={item.command}
+                  data-copy-label="Copy CLI"
+                  aria-label={`Copy ${item.id} command`}
+                >
+                  Copy CLI
+                </button>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">Images &amp; Editorial Visuals</p>
+          <h2 class="section-title">Rendered locally by <code>imgcli make</code></h2>
+          <p class="section-sub">Click any artwork to inspect its command, or open a recipe page for full CLI flags.</p>
+        </div>
+        <a href="/recipes" class="text-link">View all 14 image recipes →</a>
+      </div>
+
+      <RecipeGallery recipes={bentoRecipes} showFilters={false} layout="bento" idPrefix="home" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">Unified Visual CLI</p>
+          <h2 class="section-title">One pipeline for images, motion, and audits</h2>
+        </div>
+        <a href="/docs" class="text-link">Read documentation →</a>
+      </div>
+
+      <div class="matrix-grid matrix-grid--5">
+        <a href="/docs/motion" class="matrix-cell">
+          <div>
+            <div class="matrix-top">
+              <span class="matrix-index">01</span>
+              <span class="matrix-cmd">motion</span>
+            </div>
+            <h3>Motion &amp; Video</h3>
+            <p>Spring-physics MP4, WebM, GIF, animated WebP &amp; Remotion TSX export.</p>
+          </div>
+          <span class="matrix-link">Motion docs →</span>
+        </a>
+
+        <a href="/docs/make" class="matrix-cell">
+          <div>
+            <div class="matrix-top">
+              <span class="matrix-index">02</span>
+              <span class="matrix-cmd">make</span>
+            </div>
+            <h3>Image Recipes</h3>
+            <p>10 offline Satori/sharp cards &amp; mockups + 4 BYOK palette-locked AI styles.</p>
+          </div>
+          <span class="matrix-link">Make docs →</span>
+        </a>
+
+        <a href="/docs/stock" class="matrix-cell">
+          <div>
+            <div class="matrix-top">
+              <span class="matrix-index">03</span>
+              <span class="matrix-cmd">stock</span>
+            </div>
+            <h3>Verified Stock</h3>
+            <p>Zero-key Openverse + Pexels &amp; Unsplash failover with attribution logs.</p>
+          </div>
+          <span class="matrix-link">Stock docs →</span>
+        </a>
+
+        <a href="/docs/gen" class="matrix-cell">
+          <div>
+            <div class="matrix-top">
+              <span class="matrix-index">04</span>
+              <span class="matrix-cmd">gen</span>
+            </div>
+            <h3>Style-Locked AI</h3>
+            <p>BYOK OpenAI, Gemini &amp; OpenRouter with <code>imgcli.json</code> brand locks.</p>
+          </div>
+          <span class="matrix-link">Gen docs →</span>
+        </a>
+
+        <a href="/docs/prep" class="matrix-cell">
+          <div>
+            <div class="matrix-top">
+              <span class="matrix-index">05</span>
+              <span class="matrix-cmd">prep</span>
+            </div>
+            <h3>Optimize &amp; Audit</h3>
+            <p>WebP/AVIF KB budgets, <code>--flatten</code>, 7-file favicons &amp; ref audits.</p>
+          </div>
+          <span class="matrix-link">Prep docs →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">Workflow Playbooks</p>
+          <h2 class="section-title">CLI guides for images, motion, and agents</h2>
+        </div>
+        <a href="/guides" class="text-link">All {GUIDES.length} guides →</a>
+      </div>
+
+      <div class="matrix-grid matrix-grid--3">
+        {
+          GUIDES.slice(0, 3).map((g, idx) => (
+            <a href={g.href} class="matrix-cell">
+              <div>
+                <div class="matrix-top">
+                  <span class="matrix-index">0{idx + 1} · {g.readTime}</span>
+                  <span class="matrix-cmd">{g.tag}</span>
+                </div>
+                <h3>{g.shortTitle}</h3>
+                <p>{g.description}</p>
+              </div>
+              <span class="matrix-link">Read guide →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">Questions</p>
+          <h2 class="section-title">Frequently asked questions</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        {
+          homeFaqs.map((item) => (
+            <details class="faq-item">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="agent-banner">
+        <div>
+          <div class="agent-banner-eyebrow">Agent-Native Workflow</div>
+          <h2>Built for Claude Code, Codex, and Cursor</h2>
+          <p>
+            Install the bundled <code>SKILL.md</code> so coding agents create images, motion graphics, and videos deterministically instead of guessing SVGs or hallucinating URLs.
+          </p>
+        </div>
+        <div class="agent-pill">
+          <code><span style="color: #8b90a8; margin-right: 4px;">$</span>imgcli skill install --target all</code>
+          <button
+            type="button"
+            class="dock-copy-btn"
+            data-copy="imgcli skill install --target all"
+            data-copy-label="Copy"
+            aria-label="Copy skill install command"
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const stage = document.getElementById("hero-stage");
+      if (!stage) return;
+      const video = stage.querySelector("[data-stage-video]");
+      const img = stage.querySelector("[data-stage-img]");
+      const cmd = stage.querySelector("[data-stage-cmd]");
+      const meta = stage.querySelector("[data-stage-meta]");
+      const copyBtn = stage.querySelector("[data-stage-copy]");
+      const tabs = stage.querySelectorAll("[data-stage-tab]");
+
+      stage.addEventListener("click", (event) => {
+        const tab = event.target.closest("[data-stage-tab]");
+        if (!tab) return;
+        try {
+          const data = JSON.parse(tab.getAttribute("data-stage-tab") || "{}");
+          tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+
+          if (data.kind === "video" && video && img) {
+            img.hidden = true;
+            video.hidden = false;
+            video.setAttribute("src", data.src || "");
+            if (data.poster) video.setAttribute("poster", data.poster);
+            video.setAttribute("aria-label", data.alt || "");
+            video.load();
+            video.play().catch(() => {});
+          } else if (video && img) {
+            video.pause();
+            video.hidden = true;
+            img.hidden = false;
+            img.setAttribute("src", data.src || "");
+            img.setAttribute("alt", data.alt || "");
+          }
+
+          if (cmd) cmd.textContent = data.command || "";
+          if (meta) {
+            meta.textContent = `${data.meta || ""} ↗`;
+            if (data.href) meta.setAttribute("href", data.href);
+          }
+          if (copyBtn) {
+            copyBtn.setAttribute("data-copy", data.command || "");
+            copyBtn.textContent = "Copy";
+            copyBtn.removeAttribute("data-copied");
+          }
+        } catch {
+          // ignore malformed payload
+        }
+      });
+    })();
+  </script>
+</Layout>

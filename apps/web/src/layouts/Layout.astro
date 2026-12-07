@@ -1,0 +1,333 @@
+---
+import { GUIDES } from "../data/guides";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: "website" | "article";
+  extraJsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+function normalizePath(raw: string): string {
+  const withoutHtml = raw.replace(/\/index\.html$/i, "/").replace(/\.html$/i, "");
+  const trimmed = withoutHtml === "/" ? "/" : withoutHtml.replace(/\/+$/, "");
+  return trimmed || "/";
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  noindex = false,
+  ogImage = "https://imgcli.com/og.png",
+  ogImageAlt = "Imgcli — Premium Visual Assets for AI Agents (Images, Motion Graphics & Videos)",
+  ogType = "website",
+  extraJsonLd,
+} = Astro.props;
+
+const currentPath = normalizePath(canonicalPath ?? Astro.url.pathname);
+const canonicalUrl = `https://imgcli.com${currentPath}`;
+const resolvedOgImage = ogImage.startsWith("http") ? ogImage : `https://imgcli.com${ogImage}`;
+
+const baseSoftwareLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Imgcli",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "macOS, Linux, Windows",
+  softwareVersion: "1.0.0",
+  softwareRequirements: "Node.js >=20.19.0",
+  license: "https://opensource.org/licenses/MIT",
+  url: "https://imgcli.com",
+  image: "https://imgcli.com/og.png",
+  codeRepository: "https://github.com/imgcli/imgcli",
+  description:
+    "Premium Visual Assets CLI for AI Agents — create deterministic images, spring-physics motion graphics, videos, Remotion components, stock photos, favicons, and WebP/AVIF budgets from one open-source CLI.",
+  sameAs: ["https://github.com/imgcli/imgcli", "https://www.npmjs.com/package/@imgcli/cli"],
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+};
+
+const jsonLdBlocks = [
+  baseSoftwareLd,
+  ...(Array.isArray(extraJsonLd) ? extraJsonLd : extraJsonLd ? [extraJsonLd] : []),
+];
+
+const navItems = [
+  { href: "/motion", label: "Motion", matchPrefix: "/motion" },
+  { href: "/recipes", label: "Images", matchPrefix: "/recipes" },
+  { href: "/guides", label: "Guides", matchPrefix: "/guides" },
+  { href: "/docs", label: "Docs", matchPrefix: "/docs" },
+];
+
+const footerAssets = [
+  { href: "/motion", label: "Motion Graphics & Video CLI" },
+  { href: "/motion/motion-launch", label: "Product Launch Video CLI" },
+  { href: "/motion/motion-terminal", label: "Terminal Typing Demo MP4" },
+  { href: "/recipes/shot-browser", label: "Browser Screenshot Mockup CLI" },
+  { href: "/recipes/og-editorial", label: "Editorial Serif OG Card CLI" },
+  { href: "/recipes/art-warm-ink", label: "3-Color Editorial Ink Art CLI" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#111216" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+
+    {!noindex && (
+      <>
+        <meta property="og:type" content={ogType} />
+        <meta property="og:site_name" content="Imgcli" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:image" content={resolvedOgImage} />
+        <meta property="og:image:alt" content={ogImageAlt} />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={resolvedOgImage} />
+        <meta name="twitter:image:alt" content={ogImageAlt} />
+      </>
+    )}
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="alternate" type="text/plain" title="LLMs Index" href="/llms.txt" />
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem("imgcli-theme");
+        const dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
+    {
+      !noindex &&
+        jsonLdBlocks.map((schema) => (
+          <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+        ))
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="19.5 19.5 24.5 24.751746" fill="none">
+              <path
+                d="M23 33L23 38.1Q23 43 27.077 40.282L41 31L33 25"
+                stroke="currentColor"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="23" cy="23" r="3.5" fill="currentColor" />
+            </svg>
+          </span>
+          <span>Imgcli</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          {
+            navItems.map((item) => {
+              const isActive =
+                currentPath === item.href || currentPath.startsWith(`${item.matchPrefix}/`);
+              return (
+                <a href={item.href} aria-current={isActive ? "page" : undefined}>
+                  {item.label}
+                </a>
+              );
+            })
+          }
+          <a href="https://github.com/imgcli/imgcli" rel="noopener noreferrer" target="_blank">
+            GitHub
+          </a>
+          <button
+            type="button"
+            class="theme-btn"
+            id="theme-toggle"
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+          >
+            <span aria-hidden="true">◐</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="/" class="brand-link">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="19.5 19.5 24.5 24.751746" fill="none">
+                  <path
+                    d="M23 33L23 38.1Q23 43 27.077 40.282L41 31L33 25"
+                    stroke="currentColor"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="23" cy="23" r="3.5" fill="currentColor" />
+                </svg>
+              </span>
+              <span>Imgcli</span>
+            </a>
+            <p>
+              Premium Visual Assets for AI Agents — create images, motion graphics, and videos with your AI agent.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-col-title">Visual Assets</div>
+            <ul>
+              {footerAssets.map((item) => (
+                <li><a href={item.href}>{item.label}</a></li>
+              ))}
+              <li><a href="/recipes">All 14 Image Recipes →</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-col-title">CLI Guides</div>
+            <ul>
+              {GUIDES.map((g) => (
+                <li><a href={g.href}>{g.shortTitle}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-col-title">Documentation</div>
+            <ul>
+              <li><a href="/docs">Quickstart &amp; CLI Overview</a></li>
+              <li><a href="/docs/motion">imgcli motion Reference</a></li>
+              <li><a href="/docs/make">imgcli make Reference</a></li>
+              <li><a href="/docs/stock">imgcli stock Reference</a></li>
+              <li><a href="/docs/gen">imgcli gen Reference</a></li>
+              <li><a href="/docs/prep">imgcli prep Reference</a></li>
+              <li><a href="/docs/agents">AI Agent SKILL.md</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>Copyright © 2026 Ricky (Imgcli). MIT License.</span>
+          <div class="footer-links">
+            <a href="/llms.txt">llms.txt</a>
+            <a href="/llms-full.txt">llms-full.txt</a>
+            <a href="/schema/imgcli.json">imgcli.json schema</a>
+            <a href="/sitemap.xml">sitemap.xml</a>
+            <a href="https://github.com/imgcli/imgcli" rel="noopener noreferrer" target="_blank">GitHub</a>
+            <a href="https://www.npmjs.com/package/@imgcli/cli" rel="noopener noreferrer" target="_blank">npm</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="sr-only" aria-live="polite" id="copy-status"></div>
+
+    <script is:inline>
+      (() => {
+        const toggle = document.getElementById("theme-toggle");
+        if (toggle) {
+          const syncPressed = () => {
+            toggle.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "dark"));
+          };
+          syncPressed();
+          toggle.addEventListener("click", () => {
+            const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+            document.documentElement.dataset.theme = next;
+            localStorage.setItem("imgcli-theme", next);
+            syncPressed();
+          });
+        }
+
+        const statusEl = document.getElementById("copy-status");
+        const timers = new WeakMap();
+
+        async function copyText(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return;
+          }
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          document.body.removeChild(area);
+        }
+
+        document.addEventListener("click", async (event) => {
+          const btn = event.target.closest("[data-copy], [data-copy-code]");
+          if (!btn) return;
+          let text = btn.getAttribute("data-copy");
+          if (text === null) {
+            const codeEl = btn.closest(".code-box")?.querySelector("pre code");
+            text = codeEl ? codeEl.textContent || "" : "";
+          }
+          try {
+            await copyText(text);
+            const originalLabel = btn.getAttribute("data-copy-label") || btn.textContent || "Copy";
+            if (!btn.hasAttribute("data-copy-label")) {
+              btn.setAttribute("data-copy-label", originalLabel.trim());
+            }
+            const restoreLabel = btn.getAttribute("data-copy-label") || "Copy";
+            const activeTimer = timers.get(btn);
+            if (activeTimer) clearTimeout(activeTimer);
+            btn.textContent = "Copied";
+            btn.setAttribute("data-copied", "true");
+            if (statusEl) statusEl.textContent = "Copied to clipboard";
+            timers.set(
+              btn,
+              setTimeout(() => {
+                btn.textContent = restoreLabel;
+                btn.removeAttribute("data-copied");
+                if (statusEl) statusEl.textContent = "";
+              }, 1400),
+            );
+          } catch {
+            const restoreLabel = btn.getAttribute("data-copy-label") || "Copy";
+            btn.textContent = "Failed";
+            setTimeout(() => {
+              btn.textContent = restoreLabel;
+            }, 1400);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
