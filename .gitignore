@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.astro/
+.wrangler/
+packages/cli/assets/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log

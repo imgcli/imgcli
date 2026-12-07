@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+      - run: pnpm run build
+      - run: pnpm run typecheck
+      - run: pnpm run test
+      - run: |
+          mkdir -p /tmp/imgcli-pack /tmp/imgcli-smoke
+          pnpm --filter @imgcli/cli pack --pack-destination /tmp/imgcli-pack
+          npm install --no-audit --no-fund --prefix /tmp/imgcli-smoke /tmp/imgcli-pack/*.tgz
+          cd /tmp/imgcli-smoke
+          ./node_modules/.bin/imgcli --version
+          ./node_modules/.bin/imgcli --help
+          ./node_modules/.bin/imgcli skill show --human | head -n 5

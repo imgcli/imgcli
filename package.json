@@ -1,0 +1,33 @@
+{
+  "name": "imgcli-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "build": "pnpm --filter @imgcli/cli build && pnpm --filter @imgcli/web build",
+    "build:cli": "pnpm --filter @imgcli/cli build",
+    "build:web": "pnpm --filter @imgcli/web build",
+    "typecheck": "pnpm --filter @imgcli/cli typecheck && pnpm --filter @imgcli/web typecheck",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "pnpm --filter @imgcli/cli test",
+    "deploy:web": "pnpm --filter @imgcli/web deploy"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@biomejs/biome",
+      "esbuild",
+      "sharp",
+      "workerd"
+    ]
+  }
+}

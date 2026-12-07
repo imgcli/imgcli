@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"
+     viewBox="8 8 48 48" role="img" aria-labelledby="title">
+  <title id="title">imgcli i&gt;</title>
+  <!-- 32 by 32 pixel grid, 2 SVG units per cell. Both glyphs use 3-cell strokes. -->
+  <rect x="8" y="8" width="48" height="48" rx="12" fill="#171923"/>
+  <path d="M23 33L23 38.1Q23 43 27.077 40.282L41 31L33 25" fill="none" stroke="#FFFFFF" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="23" cy="23" r="3.5" fill="#FFFFFF"/>
+</svg>
