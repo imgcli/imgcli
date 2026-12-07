@@ -1,0 +1,79 @@
+{
+  "name": "@imgcli/cli",
+  "version": "1.0.0",
+  "description": "The open-source web image fulfillment CLI for AI coding agents — stock photos, style-locked generation, and production optimization.",
+  "license": "MIT",
+  "author": "Ricky (Imgcli) <https://imgcli.com>",
+  "homepage": "https://imgcli.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/imgcli/imgcli.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/imgcli/imgcli/issues"
+  },
+  "keywords": [
+    "image",
+    "cli",
+    "ai",
+    "agent",
+    "claude-code",
+    "codex",
+    "cursor",
+    "sharp",
+    "webp",
+    "avif",
+    "blurdataurl",
+    "favicon",
+    "openverse",
+    "pexels",
+    "unsplash"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "bin": {
+    "imgcli": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "assets",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "sync:assets": "node scripts/sync-skill.mjs",
+    "prebuild": "pnpm run sync:assets",
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepack": "pnpm run sync:assets",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "commander": "^15.1.0",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "tsdown": "^0.23.8",
+    "vitest": "^5.1.2"
+  }
+}
