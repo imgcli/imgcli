@@ -75,7 +75,7 @@ export function registerMotionCommands(program: Command): void {
       }
       emitSuccess("motions info", meta, outputOpts, (t) => {
         const lines = [
-          `${t.id} — ${t.name} (${t.width}x${t.height}, ${t.fps}fps, ${t.durationSec}s)`,
+          `${t.id} - ${t.name} (${t.width}x${t.height}, ${t.fps}fps, ${t.durationSec}s)`,
           t.summary,
           "",
           "Parameters:",

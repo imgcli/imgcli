@@ -142,7 +142,7 @@ const bentoRecipes = bentoIds
 const homeFaqs = [
   {
     q: "How does Imgcli render motion graphics and videos without headless Chrome?",
-    a: "Imgcli uses a deterministic spring-physics frame renderer built on Satori, bundled OFL fonts, and sharp. It renders 1280×720 HD frames in parallel batches in ~2 seconds and encodes H.264 MP4, WebM, or GIF via local ffmpeg — or zero-dependency animated WebP natively via sharp when ffmpeg is absent.",
+    a: "Imgcli uses a deterministic spring-physics frame renderer built on Satori, bundled OFL fonts, and sharp. It renders 1280×720 HD frames in parallel batches in ~2 seconds and encodes H.264 MP4, WebM, or GIF via local ffmpeg, or zero-dependency animated WebP natively via sharp when ffmpeg is absent.",
   },
   {
     q: "Can Imgcli export Remotion React components for custom editing?",
@@ -165,7 +165,7 @@ const homeJsonLd = [
     name: "Imgcli",
     url: "https://imgcli.com/",
     description:
-      "Premium Visual Assets for AI Agents — create images, motion graphics, and videos with your AI agent.",
+      "Premium Visual Assets for AI Agents. Create images, motion graphics, and videos with your AI agent.",
   },
   {
     "@context": "https://schema.org",
@@ -180,7 +180,7 @@ const homeJsonLd = [
 ---
 
 <Layout
-  title="AI Image, Motion & Video CLI for AI Agents | Imgcli"
+  title="AI Image, Motion & Video CLI for AI Agents - Imgcli"
   description="Premium Visual Assets for AI Agents. Create deterministic images, spring-physics motion graphics, MP4 videos, Remotion components, stock photos, and WebP/AVIF budgets from one open-source CLI."
   canonicalPath="/"
   extraJsonLd={homeJsonLd}

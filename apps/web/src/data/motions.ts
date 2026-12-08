@@ -46,10 +46,10 @@ export const MOTION_TEMPLATES: MotionEntry[] = [
       "Spring-animated dark glass launch video with kinetic typography, glowing CLI install pill, and bottom progress sweep.",
     command:
       'imgcli motion motion-launch --brand "Imgcli" --title "Premium Visual Assets for AI Agents" --subtitle "Create images, motion graphics, and videos with your AI agent." --cmd "npm install -g @imgcli/cli" -o launch.mp4',
-    seoTitle: "Kinetic Product Launch Video CLI (MP4 & Remotion) — motion-launch — Imgcli",
+    seoTitle: "Kinetic Product Launch Video CLI (motion-launch) - Imgcli",
     seoH1: "Kinetic Product Launch Video CLI",
     seoDescription:
-      "Render smooth 1280×720 H.264 MP4, WebM, GIF, or zero-ffmpeg animated WebP product launch videos in ~2 seconds locally from one CLI command — with optional Remotion TSX export.",
+      "Render smooth 1280×720 H.264 MP4, WebM, GIF, or zero-ffmpeg animated WebP product launch videos in ~2 seconds locally from one CLI command, with optional Remotion TSX export.",
     useCases: [
       "Generate crisp 4-second Product Hunt, X/Twitter, and Hacker News launch clips without After Effects or Premiere.",
       "Let Claude Code or Codex build a matching launch video automatically whenever you tag a release.",
@@ -107,10 +107,10 @@ imgcli motion motion-launch \\
       "Realistic character-by-character CLI typing animation inside a studio terminal window with sequential green-dot output lines.",
     command:
       'imgcli motion motion-terminal --title "Ship images & MP4 clips from one CLI" --cmd \'imgcli motion motion-launch --title "v1.0" -o launch.mp4\' --output-text "Loaded bundled OFL fonts|Rendered 96 frames (108 KB MP4) in 1.9s|Exported Remotion TSX" -o terminal.mp4',
-    seoTitle: "Animated CLI Terminal Demo Video & GIF Generator — motion-terminal — Imgcli",
+    seoTitle: "Animated CLI Terminal Demo Video Generator (motion-terminal) - Imgcli",
     seoH1: "Animated CLI Terminal Demo Generator",
     seoDescription:
-      "Turn any shell command and output into a smooth 1280×720 typing demo MP4, GIF, or animated WebP straight from the terminal — no screen recording required.",
+      "Turn any shell command and output into a smooth 1280×720 typing demo MP4, GIF, or animated WebP straight from the terminal, with no screen recording required.",
     useCases: [
       "Create crystal-clear terminal typing GIFs and MP4 loops for GitHub READMEs and developer docs.",
       "Replace shaky asciinema or QuickTime screen recordings with pixel-sharp, deterministic typography.",
@@ -160,7 +160,7 @@ imgcli motion motion-terminal \\
       "Split studio composition with staggered 2×2 metric cards, smooth animated count-up numbers, and progress bars.",
     command:
       'imgcli motion motion-metrics --brand "Imgcli" --title "Zero headless Chrome. Studio speed." --stats "182ms|OG card render,19|Built-in recipes,0|Browser binaries,100%|MIT open source" -o metrics.mp4',
-    seoTitle: "Animated KPI Counter & Stats Video Generator CLI — motion-metrics — Imgcli",
+    seoTitle: "Animated KPI Counter & Stats Video CLI (motion-metrics) - Imgcli",
     seoH1: "Animated KPI & Benchmark Counter Video CLI",
     seoDescription:
       "Generate animated 2×2 Bento metric count-up videos with smooth spring progress bars from benchmark JSON or CLI arguments in ~2 seconds.",
@@ -203,7 +203,7 @@ imgcli motion motion-terminal \\
       "Structured 16:9 product release video where the version badge stamps in and changelog highlights reveal sequentially.",
     command:
       'imgcli motion motion-changelog --brand "Imgcli" --release "v1.0.0" --title "Images, Motion Graphics & Remotion Export" --bullets "14 visual image recipes|5 spring-physics motion templates|Remotion TSX export & SKILL.md" -o release.mp4',
-    seoTitle: "Release Changelog Video Generator CLI (GitHub Actions) — motion-changelog — Imgcli",
+    seoTitle: "Release Changelog Video Generator CLI (motion-changelog) - Imgcli",
     seoH1: "Release Changelog Video Generator CLI",
     seoDescription:
       "Automatically render animated 16:9 release announcement videos with version badges and staggered feature highlights inside GitHub Actions or AI agent loops.",
@@ -246,7 +246,7 @@ imgcli motion motion-changelog \\
       "Turns any static UI screenshot into a silky 30fps studio launch video with spring-lifted browser chrome and smooth floating reveal.",
     command:
       'imgcli motion motion-browser --input screen.png --url "pulse.imgcli.com/overview" --title "Turn raw UI screenshots into launch videos" --bg aurora -o browser-reveal.mp4',
-    seoTitle: "Animated Browser Mockup Video CLI (Screenshot to MP4) — motion-browser — Imgcli",
+    seoTitle: "Browser Mockup Video CLI (motion-browser) - Imgcli",
     seoH1: "Screenshot to Browser Mockup Video CLI",
     seoDescription:
       "Animate any raw PNG/WebP UI screenshot inside spring-lifted macOS browser chrome over optical studio backdrops and export 1280×720 MP4 or animated WebP in seconds.",

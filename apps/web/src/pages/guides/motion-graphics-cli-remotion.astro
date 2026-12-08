@@ -8,7 +8,7 @@ const guide = GUIDES.find((g) => g.slug === "motion-graphics-cli-remotion")!;
 const faqs = [
   {
     q: "How does Imgcli compare to Remotion for AI coding agents?",
-    a: "Remotion is the gold standard when you want a full React video studio with custom audio tracks and complex timelines. Imgcli solves the 80% fast-path directly from the CLI: render 1280×720 H.264 MP4, GIF, or zero-ffmpeg animated WebP motion graphics in ~2 seconds with zero Chromium download — and when you outgrow a preset, pass `--export-remotion Clip.tsx` to hand off clean React source directly to Remotion.",
+    a: "Remotion is the gold standard when you want a full React video studio with custom audio tracks and complex timelines. Imgcli solves the 80% fast-path directly from the CLI: render 1280×720 H.264 MP4, GIF, or zero-ffmpeg animated WebP motion graphics in ~2 seconds with zero Chromium download. When you outgrow a preset, pass `--export-remotion Clip.tsx` to hand off clean React source directly to Remotion.",
   },
   {
     q: "Do I need ffmpeg installed to render animations with imgcli motion?",
@@ -40,13 +40,13 @@ const faqs = [
       style="display: block; width: 100%; height: auto; border-radius: 8px;"
     />
     <figcaption>
-      1280×720 H.264 MP4 (107 KB) rendered in ~1.9 seconds locally via <a href="/motion/motion-launch"><code>imgcli motion motion-launch</code></a> — zero headless Chrome.
+      1280×720 H.264 MP4 (107 KB) rendered in ~1.9 seconds locally via <a href="/motion/motion-launch"><code>imgcli motion motion-launch</code></a>, with zero headless Chrome.
     </figcaption>
   </figure>
 
   <h2>Why programmatic motion graphics shouldn't require a 300 MB browser in CI</h2>
   <p>
-    Product launches, release changelogs, terminal demos, and benchmark announcements perform dramatically better as short auto-playing videos than static screenshots — yet setting up headless Chromium or After Effects templates just to render a 4-second clip slows down every release and AI agent loop.
+    Product launches, release changelogs, terminal demos, and benchmark announcements perform dramatically better as short auto-playing videos than static screenshots, yet setting up headless Chromium or After Effects templates just to render a 4-second clip slows down every release and AI agent loop.
   </p>
   <p>
     <code>imgcli motion</code> renders spring-physics keyframes in parallel with Satori, bundled OFL fonts, and <code>sharp</code>, piping raw RGBA frames straight into <code>ffmpeg</code> (or native animated WebP via <code>sharp</code>) in roughly 2 seconds.
@@ -87,11 +87,11 @@ const faqs = [
 
   <h2>1. Five built-in spring-physics motion templates</h2>
   <ul>
-    <li><a href="/motion/motion-launch"><code>motion-launch</code></a> — Kinetic product launch title reveal with glowing CLI install pill and progress sweep.</li>
-    <li><a href="/motion/motion-terminal"><code>motion-terminal</code></a> — Character-by-character terminal typing demo with sequential green-dot output lines.</li>
-    <li><a href="/motion/motion-metrics"><code>motion-metrics</code></a> — Animated 2×2 Bento KPI count-up cards with progress bars.</li>
-    <li><a href="/motion/motion-changelog"><code>motion-changelog</code></a> — Version-badged release changelog video for GitHub Releases and social posts.</li>
-    <li><a href="/motion/motion-browser"><code>motion-browser</code></a> — Animates any raw UI screenshot inside spring-lifted macOS browser chrome.</li>
+    <li><a href="/motion/motion-launch"><code>motion-launch</code></a> - Kinetic product launch title reveal with glowing CLI install pill and progress sweep.</li>
+    <li><a href="/motion/motion-terminal"><code>motion-terminal</code></a> - Character-by-character terminal typing demo with sequential green-dot output lines.</li>
+    <li><a href="/motion/motion-metrics"><code>motion-metrics</code></a> - Animated 2×2 Bento KPI count-up cards with progress bars.</li>
+    <li><a href="/motion/motion-changelog"><code>motion-changelog</code></a> - Version-badged release changelog video for GitHub Releases and social posts.</li>
+    <li><a href="/motion/motion-browser"><code>motion-browser</code></a> - Animates any raw UI screenshot inside spring-lifted macOS browser chrome.</li>
   </ul>
 
   <h2>2. Render an MP4 + WebP poster + Remotion TSX in one pass</h2>

@@ -79,7 +79,7 @@ export function registerStockCommand(program: Command): void {
           const lines = [`Found ${data.count} ${data.provider} photo(s) for "${data.query}":`];
           for (const item of data.results) {
             lines.push(
-              `  ${item.id}  ${item.width}x${item.height} (${item.aspectRatio})  [${item.license}]  ${item.title} — ${item.author}`,
+              `  ${item.id}  ${item.width}x${item.height} (${item.aspectRatio})  [${item.license}]  ${item.title} - ${item.author}`,
             );
           }
           return lines.join("\n");
@@ -166,7 +166,7 @@ export function registerStockCommand(program: Command): void {
           data,
           outputOpts,
           (d) =>
-            `${d.path} (${d.width}x${d.height} ${d.format}, ${formatBytes(d.bytes)}) — ${d.id} [${d.license}]`,
+            `${d.path} (${d.width}x${d.height} ${d.format}, ${formatBytes(d.bytes)}) - ${d.id} [${d.license}]`,
           warnings,
         );
       },

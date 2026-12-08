@@ -57,7 +57,7 @@ function pickTitleSize(text: string, shortSz: number, medSz: number, longSz: num
 }
 
 // ============================================================================
-// 1. motion-launch — Kinetic Product Launch Title Reveal
+// 1. motion-launch - Kinetic Product Launch Title Reveal
 // ============================================================================
 const motionLaunch: MotionTemplateHandler = {
   meta: {
@@ -339,7 +339,7 @@ const motionLaunch: MotionTemplateHandler = {
 };
 
 // ============================================================================
-// 2. motion-terminal — Animated CLI Typing & Output Demo
+// 2. motion-terminal - Animated CLI Typing & Output Demo
 // ============================================================================
 const motionTerminal: MotionTemplateHandler = {
   meta: {
@@ -648,7 +648,7 @@ const motionTerminal: MotionTemplateHandler = {
 };
 
 // ============================================================================
-// 3. motion-metrics — Animated KPI Counter & 2x2 Bento Stats
+// 3. motion-metrics - Animated KPI Counter & 2x2 Bento Stats
 // ============================================================================
 const motionMetrics: MotionTemplateHandler = {
   meta: {
@@ -861,7 +861,7 @@ const motionMetrics: MotionTemplateHandler = {
 };
 
 // ============================================================================
-// 4. motion-changelog — Sequential Release Changelog Reveal
+// 4. motion-changelog - Sequential Release Changelog Reveal
 // ============================================================================
 const motionChangelog: MotionTemplateHandler = {
   meta: {
@@ -1074,7 +1074,7 @@ const motionChangelog: MotionTemplateHandler = {
 };
 
 // ============================================================================
-// 5. motion-browser — Animated Browser Screenshot Reveal
+// 5. motion-browser - Animated Browser Screenshot Reveal
 // ============================================================================
 const motionBrowser: MotionTemplateHandler = {
   meta: {

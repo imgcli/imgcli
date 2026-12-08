@@ -1,6 +1,6 @@
 # Imgcli
 
-> Premium Visual Assets for AI Agents — create images, motion graphics, and videos with your AI agent (`@imgcli/cli`, command `imgcli`). Zero-headless-browser Satori + sharp local image recipes, spring-physics MP4/WebM/GIF/animated WebP motion graphics with Remotion TSX export, BYOK palette-locked AI editorial art, commercial stock photos, favicons, and CI broken-ref audits.
+> Premium Visual Assets for AI Agents. Create images, motion graphics, and videos with your AI agent (`@imgcli/cli`, command `imgcli`). Zero-headless-browser Satori + sharp local image recipes, spring-physics MP4/WebM/GIF/animated WebP motion graphics with Remotion TSX export, BYOK palette-locked AI editorial art, commercial stock photos, favicons, and CI broken-ref audits.
 
 - Website: https://imgcli.com
 - Motion Graphics & Video Templates: https://imgcli.com/motion

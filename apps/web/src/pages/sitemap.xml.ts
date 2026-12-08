@@ -37,7 +37,7 @@ export const GET: APIRoute = () => {
       images: [
         {
           loc: `${SITE}/og.png`,
-          title: "Imgcli — Premium Visual Assets for AI Agents",
+          title: "Imgcli - Premium Visual Assets for AI Agents",
         },
         ...GALLERY_RECIPES.slice(0, 6).map((r) => ({
           loc: `${SITE}${r.image}`,

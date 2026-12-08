@@ -87,7 +87,7 @@ export function registerRecipeCommands(program: Command): void {
       }
       emitSuccess("recipes info", meta, outputOpts, (r) => {
         const lines = [
-          `${r.id} — ${r.name} (${r.mode === "local" ? "local, zero API keys" : "AI BYOK"}, ${r.width}x${r.height})`,
+          `${r.id} - ${r.name} (${r.mode === "local" ? "local, zero API keys" : "AI BYOK"}, ${r.width}x${r.height})`,
           `${r.summary}`,
           "",
           "Parameters:",
@@ -257,7 +257,7 @@ export function registerRecipeCommands(program: Command): void {
           data,
           outputOpts,
           (d) =>
-            `${d.path} (${d.width}x${d.height} ${d.format}, ${formatBytes(d.bytes)}) — recipe:${d.recipe} [${d.postProcessed.join(", ")}]`,
+            `${d.path} (${d.width}x${d.height} ${d.format}, ${formatBytes(d.bytes)}) - recipe:${d.recipe} [${d.postProcessed.join(", ")}]`,
           warnings,
         );
       },

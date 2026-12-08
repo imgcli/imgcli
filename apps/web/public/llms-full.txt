@@ -1,6 +1,6 @@
-# Imgcli — Full CLI Reference (`@imgcli/cli` v1.0.0)
+# Imgcli - Full CLI Reference (`@imgcli/cli` v1.0.0)
 
-> Premium Visual Assets for AI Agents — create images, motion graphics, and videos with your AI agent.
+> Premium Visual Assets for AI Agents. Create images, motion graphics, and videos with your AI agent.
 
 Website: https://imgcli.com
 Motion Catalog: https://imgcli.com/motion
@@ -34,7 +34,7 @@ Global flags: `--json`, `--human`, `-q, --quiet`, `-v, --version`, `-h, --help` 
 
 Discovery order: process env > `.env.local` > `.env` > `~/.config/imgcli/config.json` (mode `0600`).
 
-- Stock keys (optional — Openverse works with zero keys): `PEXELS_API_KEY`, `UNSPLASH_ACCESS_KEY`, `UNSPLASH_APP_NAME`
+- Stock keys (optional; Openverse works with zero keys): `PEXELS_API_KEY`, `UNSPLASH_ACCESS_KEY`, `UNSPLASH_APP_NAME`
 - Generation keys (BYOK): `OPENAI_API_KEY`, `GEMINI_API_KEY` / `GOOGLE_API_KEY`, `OPENROUTER_API_KEY`
 - Base URL overrides: `OPENAI_BASE_URL`, `GEMINI_BASE_URL`, `OPENROUTER_BASE_URL`, `PEXELS_BASE_URL`, `UNSPLASH_BASE_URL`, `OPENVERSE_BASE_URL`
 - Config location overrides: `IMGCLI_CONFIG_DIR`, `XDG_CONFIG_HOME`

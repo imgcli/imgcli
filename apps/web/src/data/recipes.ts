@@ -50,7 +50,7 @@ export const ALL_RECIPES: RecipeEntry[] = [
     command:
       'imgcli make shot-browser --input screen.png --url "app.example.com" --bg aurora --title "Live Analytics" -o mockup.webp',
     featured: true,
-    seoTitle: "Browser Screenshot Mockup CLI (Zero Figma) — shot-browser — Imgcli",
+    seoTitle: "Browser Screenshot Mockup CLI (shot-browser) - Imgcli",
     seoH1: "Browser Screenshot Mockup CLI",
     seoDescription:
       "Frame raw web app screenshots in crisp dark or light browser chrome with studio gradients and drop shadows directly from the terminal in ~180ms.",
@@ -113,10 +113,10 @@ imgcli make shot-browser \\
     command:
       'imgcli make shot-compare --before raw.png --after flat.png --before-label "Before" --after-label "After" --title "Palette Flattening" -o compare.webp',
     featured: true,
-    seoTitle: "Before & After Image Comparison CLI — shot-compare — Imgcli",
+    seoTitle: "Before & After Image Comparison CLI (shot-compare) - Imgcli",
     seoH1: "Before & After Comparison Image CLI",
     seoDescription:
-      "Generate clean side-by-side Before and After comparison cards from two local images with one CLI command — ideal for PR visual diffs, changelogs, and design updates.",
+      "Generate clean side-by-side Before and After comparison cards from two local images with one CLI command. Ideal for PR visual diffs, changelogs, and design updates.",
     useCases: [
       "Visualize UI redesigns, dark/light theme migrations, or image compression quality side by side.",
       "Attach crisp Before/After visual proof to GitHub pull requests and release posts.",
@@ -180,10 +180,10 @@ imgcli make shot-compare \\
     command:
       'imgcli make og-editorial --brand "Field Notes" --title "Designing calm tools for coding agents." --tag "ESSAY · NO. 14" -o og.webp',
     featured: true,
-    seoTitle: "Editorial Serif OG Image Generator CLI — og-editorial — Imgcli",
+    seoTitle: "Editorial Serif OG Image Generator CLI (og-editorial) - Imgcli",
     seoH1: "Editorial Serif Open Graph Image CLI",
     seoDescription:
-      "Generate crisp 1200×630 warm archival paper Open Graph social preview cards with bundled Instrument Serif typography locally in ~180ms — no Puppeteer needed.",
+      "Generate crisp 1200×630 warm archival paper Open Graph social preview cards with bundled Instrument Serif typography locally in ~180ms without Puppeteer.",
     useCases: [
       "Render distinctive magazine-style Open Graph cards for engineering blogs, essays, and Substack-like publications.",
       "Batch-generate 1200×630 OG images for Astro, Next.js, or Hugo markdown posts at build time.",
@@ -232,10 +232,10 @@ imgcli make og-editorial \\
     command:
       'imgcli make og-ambient --brand "Imgcli" --title "Designer-grade visuals from one CLI command." --tag "VISUAL RECIPES" -o og.webp',
     featured: true,
-    seoTitle: "OG Image Generator CLI Without Puppeteer — og-ambient — Imgcli",
+    seoTitle: "OG Image Generator CLI Without Puppeteer (og-ambient) - Imgcli",
     seoH1: "Ambient Dark Glass OG Image CLI",
     seoDescription:
-      "Render modern 1200×630 dark-glass Open Graph images over Gaussian-blurred studio gradients in ~180ms locally via Satori and sharp — zero headless Chrome.",
+      "Render modern 1200×630 dark-glass Open Graph images over Gaussian-blurred studio gradients in ~180ms locally via Satori and sharp, with zero headless Chrome.",
     useCases: [
       "Ship Linear- and Vercel-style Open Graph images for SaaS landing pages, changelogs, and docs.",
       "Composite your own SVG or PNG logo onto a dark translucent glass card via `--logo`.",
@@ -283,7 +283,7 @@ imgcli make og-ambient \\
     command:
       'imgcli make og-terminal --title "Zero headless browser. ~180ms render." --cmd "imgcli make og-ambient -o og.webp" -o terminal.webp',
     featured: true,
-    seoTitle: "Developer Terminal OG Image Generator CLI — og-terminal — Imgcli",
+    seoTitle: "Developer Terminal OG Image CLI (og-terminal) - Imgcli",
     seoH1: "Developer Terminal OG Image CLI",
     seoDescription:
       "Create crisp 1200×630 terminal-window Open Graph cards displaying shell commands and structured output with bundled JetBrains Mono typography.",
@@ -329,7 +329,7 @@ imgcli make og-ambient \\
     command:
       'imgcli make og-bento --title "Built for CI and agents." --stats "180ms|Local render,0|API keys,14|Recipes,MIT|Open source" -o bento.webp',
     featured: true,
-    seoTitle: "Metric Bento Grid OG Card Generator CLI — og-bento — Imgcli",
+    seoTitle: "Metric Bento Grid OG Card CLI (og-bento) - Imgcli",
     seoH1: "Metric Bento Grid OG Image CLI",
     seoDescription:
       "Turn benchmark numbers and product metrics into a balanced 2×2 Bento Open Graph card (1200×630) straight from the terminal in dark or light mode.",
@@ -372,7 +372,7 @@ imgcli make og-ambient \\
     summary: "Exact 2:1 GitHub README hero & social preview banner with copy-ready install pill.",
     command:
       'imgcli make banner-repo --brand "imgcli/imgcli" --title "Visual Recipe Engine" --cmd "npm install -g @imgcli/cli" -o banner.webp',
-    seoTitle: "GitHub Repository Social Preview Banner CLI (1280×640) — banner-repo — Imgcli",
+    seoTitle: "GitHub Repository Social Banner CLI (banner-repo) - Imgcli",
     seoH1: "GitHub Repository Social Banner CLI",
     seoDescription:
       "Generate exact 1280×640 (2:1) GitHub social preview and README hero banners with your repo slug, value prop, and install command from one CLI command.",
@@ -434,7 +434,7 @@ imgcli make banner-repo \\
       "Structured 16:9 launch card with version pill and crisp release highlights for social posts.",
     command:
       'imgcli make card-changelog --brand "Imgcli" --release "v1.0.0" --title "Visual Recipe Engine" --bullets "10 local recipes|Palette flattener|Bundled OFL fonts" -o release.webp',
-    seoTitle: "Release Changelog Social Card Generator CLI — card-changelog — Imgcli",
+    seoTitle: "Release Changelog Card Generator CLI (card-changelog) - Imgcli",
     seoH1: "Release Changelog Card Generator CLI",
     seoDescription:
       "Automatically render 16:9 (1200×675) release announcement cards with version badges and bulleted highlights from GitHub Actions or your terminal.",
@@ -477,7 +477,7 @@ imgcli make card-changelog \\
       "Refined Instrument Serif testimonial and pull-quote card in archival light or ink dark.",
     command:
       'imgcli make card-quote --quote "Our agent ships crisp OG cards and mockups straight from the terminal." --author "Elena Park" --role "Product Engineer" -o quote.webp',
-    seoTitle: "Pull-Quote & Testimonial Card Generator CLI — card-quote — Imgcli",
+    seoTitle: "Pull-Quote & Testimonial Card CLI (card-quote) - Imgcli",
     seoH1: "Editorial Pull-Quote Card CLI",
     seoDescription:
       "Generate 16:9 Instrument Serif testimonial and pull-quote cards with optional author avatars in light paper or dark ink themes straight from the CLI.",
@@ -527,10 +527,10 @@ imgcli make card-changelog \\
       "Stark Swiss monochrome display typography over a subtle geometric dot grid (light or dark).",
     command:
       'imgcli make og-minimal --theme light --brand "Imgcli" --title "Less glue. More visual craft." --tag "REFERENCE" -o minimal.webp',
-    seoTitle: "Minimal Monochrome OG Image Generator CLI — og-minimal — Imgcli",
+    seoTitle: "Minimal Monochrome OG Image CLI (og-minimal) - Imgcli",
     seoH1: "Minimal Monochrome OG Image CLI",
     seoDescription:
-      "Render clean, high-contrast black-and-white Swiss typographic Open Graph cards over a fine dot grid locally via CLI — ideal for API docs and technical references.",
+      "Render clean, high-contrast black-and-white Swiss typographic Open Graph cards over a fine dot grid locally via CLI. Ideal for API docs and technical references.",
     useCases: [
       "Give API references, RFCs, and specification docs crisp zero-distraction social cards.",
       "Generate ultra-small (< 18 KB) 1200×630 monochrome cards across hundreds of docs routes.",
@@ -575,7 +575,7 @@ imgcli make card-changelog \\
     command:
       'imgcli make art-warm-ink --prompt "automated code review catching a fragile bridge" -o editorial.webp',
     postProcess: "Built-in vector refs + deterministic 3-color sharp flatten",
-    seoTitle: "3-Color Editorial Ink Illustration & Palette Flattening CLI — art-warm-ink — Imgcli",
+    seoTitle: "3-Color Editorial Ink & Palette Flattening CLI (art-warm-ink) - Imgcli",
     seoH1: "Warm Paper & Black Ink Editorial Art CLI",
     seoDescription:
       "Generate cohesive 3-color editorial concept illustrations with OpenAI, Gemini, or OpenRouter plus deterministic sharp palette flattening that eliminates muddy gradients.",
@@ -623,8 +623,7 @@ imgcli make art-warm-ink \\
     command:
       'imgcli make art-isometric-tech --prompt "edge workers routing static assets globally" --overlay-title "Global Edge Static Delivery" -o arch.webp',
     postProcess: "Optional deterministic Satori vector title overlay in safe zone",
-    seoTitle:
-      "Isometric Architecture Diagram CLI with Vector Text Overlay — art-isometric-tech — Imgcli",
+    seoTitle: "Isometric Architecture Diagram CLI (art-isometric-tech) - Imgcli",
     seoH1: "Isometric Technical Architecture Art CLI",
     seoDescription:
       "Generate clean 30° isometric SaaS and infrastructure diagrams with BYOK AI models, then composite crisp Satori vector titles locally in a reserved safe zone.",
@@ -674,7 +673,7 @@ imgcli make art-warm-ink \\
     command:
       'imgcli make art-clay-object --prompt "compact violet geometric prism badge" --transparent -o badge.webp',
     postProcess: "Native transparent or pure white backdrop + auto --strip-bg",
-    seoTitle: "Transparent 3D Icon & Product Object CLI — art-clay-object — Imgcli",
+    seoTitle: "Transparent 3D Icon & Object CLI (art-clay-object) - Imgcli",
     seoH1: "Matte Tactile 3D Object Cutout CLI",
     seoDescription:
       "Generate centered matte clay 3D feature icons and floating product objects with automatic transparent background cutouts (`--transparent` / `--strip-bg`) via CLI.",
@@ -720,7 +719,7 @@ imgcli make art-warm-ink \\
     command:
       'imgcli make art-cutaway-diagram --prompt "browser rendering pipeline cross-section" --overlay-title "Browser Rendering Pipeline" -o layers.webp',
     postProcess: "Empty safe zone + crisp Satori vector headline/caption overlay",
-    seoTitle: "Layered Paper-Cut Technical Explainer CLI — art-cutaway-diagram — Imgcli",
+    seoTitle: "Layered Paper-Cut Explainer CLI (art-cutaway-diagram) - Imgcli",
     seoH1: "Layered Paper-Cut Technical Explainer CLI",
     seoDescription:
       "Generate tactile multi-layer paper-cut technical explainers with BYOK AI image models and composite razor-sharp local Satori vector titles and tags.",

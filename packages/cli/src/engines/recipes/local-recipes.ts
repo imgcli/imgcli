@@ -85,7 +85,7 @@ async function buildBrandMark(
 }
 
 // ============================================================================
-// 1. og-ambient — Floating dark glass dashboard card over optical ambient glow
+// 1. og-ambient - Floating dark glass dashboard card over optical ambient glow
 // ============================================================================
 const ogAmbient: LocalRecipeHandler = {
   meta: {
@@ -276,7 +276,7 @@ const ogAmbient: LocalRecipeHandler = {
 };
 
 // ============================================================================
-// 2. og-editorial — Swiss Archival Paper & Instrument Serif Editorial OG
+// 2. og-editorial - Swiss Archival Paper & Instrument Serif Editorial OG
 // ============================================================================
 const ogEditorial: LocalRecipeHandler = {
   meta: {
@@ -465,7 +465,7 @@ const ogEditorial: LocalRecipeHandler = {
 };
 
 // ============================================================================
-// 3. og-terminal — Developer CLI Launch & Command Output Card
+// 3. og-terminal - Developer CLI Launch & Command Output Card
 // ============================================================================
 const ogTerminal: LocalRecipeHandler = {
   meta: {
@@ -599,7 +599,7 @@ const ogTerminal: LocalRecipeHandler = {
           h(
             "span",
             { style: { fontFamily: "JetBrains Mono", fontSize: 14, color: "#8c93ab" } },
-            `${brand.toLowerCase()} — ${tag}`,
+            `${brand.toLowerCase()} - ${tag}`,
           ),
           h("div", { style: { width: 48 } }),
         ),
@@ -672,7 +672,7 @@ const ogTerminal: LocalRecipeHandler = {
 };
 
 // ============================================================================
-// 4. og-bento — Split Metric & Feature Bento Grid OG
+// 4. og-bento - Split Metric & Feature Bento Grid OG
 // ============================================================================
 const ogBento: LocalRecipeHandler = {
   meta: {
@@ -714,11 +714,11 @@ const ogBento: LocalRecipeHandler = {
       .split(",")
       .map((pair) => {
         const [val, label] = pair.split("|").map((s) => s.trim());
-        return { value: val || "—", label: label || "" };
+        return { value: val || "-", label: label || "" };
       })
       .slice(0, 4);
     while (statItems.length < 4) {
-      statItems.push({ value: "—", label: "" });
+      statItems.push({ value: "-", label: "" });
     }
 
     const mark = await buildBrandMark(brand, opts.logo, accent, dark, 36);
@@ -837,14 +837,14 @@ const ogBento: LocalRecipeHandler = {
         h(
           "div",
           { style: { display: "flex", gap: 18 } },
-          renderCell(statItems[0] ?? { value: "—", label: "" }),
-          renderCell(statItems[1] ?? { value: "—", label: "" }),
+          renderCell(statItems[0] ?? { value: "-", label: "" }),
+          renderCell(statItems[1] ?? { value: "-", label: "" }),
         ),
         h(
           "div",
           { style: { display: "flex", gap: 18 } },
-          renderCell(statItems[2] ?? { value: "—", label: "" }),
-          renderCell(statItems[3] ?? { value: "—", label: "" }),
+          renderCell(statItems[2] ?? { value: "-", label: "" }),
+          renderCell(statItems[3] ?? { value: "-", label: "" }),
         ),
       ),
     );
@@ -854,7 +854,7 @@ const ogBento: LocalRecipeHandler = {
 };
 
 // ============================================================================
-// 5. og-minimal — Monochrome Typographic Swiss OG (Dark or Light)
+// 5. og-minimal - Monochrome Typographic Swiss OG (Dark or Light)
 // ============================================================================
 const ogMinimal: LocalRecipeHandler = {
   meta: {
@@ -994,7 +994,7 @@ const ogMinimal: LocalRecipeHandler = {
 };
 
 // ============================================================================
-// 6. shot-browser — Studio Browser Window Screenshot Mockup
+// 6. shot-browser - Studio Browser Window Screenshot Mockup
 // ============================================================================
 const shotBrowser: LocalRecipeHandler = {
   meta: {
@@ -1187,7 +1187,7 @@ const shotBrowser: LocalRecipeHandler = {
 };
 
 // ============================================================================
-// 7. shot-compare — Side-by-Side Before / After Studio Comparison Card
+// 7. shot-compare - Side-by-Side Before / After Studio Comparison Card
 // ============================================================================
 const shotCompare: LocalRecipeHandler = {
   meta: {
@@ -1418,7 +1418,7 @@ const shotCompare: LocalRecipeHandler = {
 };
 
 // ============================================================================
-// 8. banner-repo — 2:1 GitHub Repository Social Preview & README Hero Banner
+// 8. banner-repo - 2:1 GitHub Repository Social Preview & README Hero Banner
 // ============================================================================
 const bannerRepo: LocalRecipeHandler = {
   meta: {
@@ -1597,7 +1597,7 @@ const bannerRepo: LocalRecipeHandler = {
 };
 
 // ============================================================================
-// 9. card-changelog — 16:9 Release / Launch Announcement Card
+// 9. card-changelog - 16:9 Release / Launch Announcement Card
 // ============================================================================
 const cardChangelog: LocalRecipeHandler = {
   meta: {
@@ -1771,7 +1771,7 @@ const cardChangelog: LocalRecipeHandler = {
 };
 
 // ============================================================================
-// 10. card-quote — 16:9 Editorial Pull-Quote / Testimonial Card
+// 10. card-quote - 16:9 Editorial Pull-Quote / Testimonial Card
 // ============================================================================
 const cardQuote: LocalRecipeHandler = {
   meta: {

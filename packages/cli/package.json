@@ -1,7 +1,7 @@
 {
   "name": "@imgcli/cli",
   "version": "1.0.0",
-  "description": "The open-source web image fulfillment CLI for AI coding agents — stock photos, style-locked generation, and production optimization.",
+  "description": "Premium Visual Assets CLI for AI Agents - create images, motion graphics, and videos with your AI agent.",
   "license": "MIT",
   "author": "Ricky (Imgcli) <https://imgcli.com>",
   "homepage": "https://imgcli.com",

@@ -3,9 +3,9 @@ name: imgcli
 description: Premium Visual Assets CLI for AI Agents. Create deterministic images (OG cards, browser mockups, comparisons, banners, palette-locked AI editorial art), spring-physics motion graphics & videos (MP4, WebM, GIF, zero-ffmpeg animated WebP, Remotion TSX export), commercial stock photos, WebP/AVIF budgets, 7-file favicons, and static broken-ref audits.
 ---
 
-# Imgcli — Premium Visual Assets Skill for AI Agents
+# Imgcli - Premium Visual Assets Skill for AI Agents
 
-Use `imgcli` whenever a project, launch, README, or blog needs **images, motion graphics, or videos** — deterministic local visuals, spring-physics MP4/GIF/WebP motion clips, Remotion TSX scaffolds, verified commercial stock photography, style-locked brand illustrations, favicons, or image optimization.
+Use `imgcli` whenever a project, launch, README, or blog needs **images, motion graphics, or videos**: deterministic local visuals, spring-physics MP4/GIF/WebP motion clips, Remotion TSX scaffolds, verified commercial stock photography, style-locked brand illustrations, favicons, or image optimization.
 
 **Golden rules:**
 1. **Prefer deterministic Visual Recipes (`imgcli make`) for anything with text or UI frames** (OG cards, screenshot mockups, release cards, GitHub banners, pull-quote cards). They render locally in ~200ms with zero API keys, bundled OFL typography, and zero AI text typos.

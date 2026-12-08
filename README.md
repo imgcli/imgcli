@@ -3,7 +3,7 @@
 **Premium Visual Assets for AI Agents.**
 *Create images, motion graphics, and videos with your AI agent.*
 
-Open-source CLI (`@imgcli/cli`) rendering deterministic OG cards, browser screenshot mockups, before/after comparisons, GitHub banners, spring-physics MP4/WebM/GIF/animated WebP motion graphics with Remotion TSX export, and palette-locked AI editorial visuals — zero headless browser, zero SaaS lock-in. Plus verified commercial stock photos, local WebP/AVIF budgets, 7-file favicons, and static asset audits.
+Open-source CLI (`@imgcli/cli`) rendering deterministic OG cards, browser screenshot mockups, before/after comparisons, GitHub banners, spring-physics MP4/WebM/GIF/animated WebP motion graphics with Remotion TSX export, and palette-locked AI editorial visuals, with zero headless browser and zero SaaS lock-in. Plus verified commercial stock photos, local WebP/AVIF budgets, 7-file favicons, and static asset audits.
 
 Visual Catalog, Live Motion Demos & Docs: [https://imgcli.com](https://imgcli.com)
 
@@ -54,13 +54,13 @@ imgcli prep audit public --max-kb 300 --check-refs src
 
 ## Commands
 
-- `imgcli motion` / `imgcli motions` — 5 zero-browser spring-physics motion graphics templates (`motion-launch`, `motion-terminal`, `motion-metrics`, `motion-changelog`, `motion-browser`) exporting H.264 `.mp4`, `.webm`, `.gif`, zero-ffmpeg animated `.webp`, poster frames (`--poster`), and standalone Remotion React components (`--export-remotion`).
-- `imgcli make` / `imgcli recipes` — 10 zero-key local deterministic Visual Recipes (`satori` + bundled OFL fonts + `sharp`) and 4 BYOK AI art recipes with deterministic 3-color `--flatten` & vector safe-zone overlays.
-- `imgcli stock search|get` — Commercial stock search & download (`Openverse` zero-key default, `Pexels`, `Unsplash`) with top-5 dead-link/SSRF failover and idempotent `ATTRIBUTIONS.md` tracking.
-- `imgcli gen` — Project style-locked image generation & reference-guided editing (`OpenAI`, `Gemini`, `OpenRouter`).
-- `imgcli prep` — Local WebP/AVIF/PNG/JPEG compression, `--max-kb`, `--flatten`, `blurDataURL`, solid-backdrop `--strip-bg`, `prep favicon`, and `prep audit --check-refs`.
-- `imgcli init` / `config` / `skill` — Project `imgcli.json` (linked to `https://imgcli.com/schema/imgcli.json`), redacted `0600` credentials, and bundled `SKILL.md`.
+- `imgcli motion` / `imgcli motions` - 5 zero-browser spring-physics motion graphics templates (`motion-launch`, `motion-terminal`, `motion-metrics`, `motion-changelog`, `motion-browser`) exporting H.264 `.mp4`, `.webm`, `.gif`, zero-ffmpeg animated `.webp`, poster frames (`--poster`), and standalone Remotion React components (`--export-remotion`).
+- `imgcli make` / `imgcli recipes` - 10 zero-key local deterministic Visual Recipes (`satori` + bundled OFL fonts + `sharp`) and 4 BYOK AI art recipes with deterministic 3-color `--flatten` & vector safe-zone overlays.
+- `imgcli stock search|get` - Commercial stock search & download (`Openverse` zero-key default, `Pexels`, `Unsplash`) with top-5 dead-link/SSRF failover and idempotent `ATTRIBUTIONS.md` tracking.
+- `imgcli gen` - Project style-locked image generation & reference-guided editing (`OpenAI`, `Gemini`, `OpenRouter`).
+- `imgcli prep` - Local WebP/AVIF/PNG/JPEG compression, `--max-kb`, `--flatten`, `blurDataURL`, solid-backdrop `--strip-bg`, `prep favicon`, and `prep audit --check-refs`.
+- `imgcli init` / `config` / `skill` - Project `imgcli.json` (linked to `https://imgcli.com/schema/imgcli.json`), redacted `0600` credentials, and bundled `SKILL.md`.
 
 ## License
 
-MIT — Copyright (c) 2026 Ricky (Imgcli) <https://imgcli.com>
+MIT - Copyright (c) 2026 Ricky (Imgcli) <https://imgcli.com>

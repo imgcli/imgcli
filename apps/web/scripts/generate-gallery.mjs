@@ -356,7 +356,7 @@ await runImgcli([
   "make",
   "card-quote",
   "--quote",
-  "Our coding agent now generates launch-ready OG cards and browser mockups straight from the terminal — zero Figma detours.",
+  "Our coding agent now generates launch-ready OG cards and browser mockups straight from the terminal, with zero Figma detours.",
   "--author",
   "Elena Park",
   "--role",

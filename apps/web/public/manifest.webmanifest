@@ -1,7 +1,7 @@
 {
   "name": "Imgcli",
   "short_name": "Imgcli",
-  "description": "Web image fulfillment CLI for AI coding agents — stock, gen, prep.",
+  "description": "Premium Visual Assets CLI for AI Agents - create images, motion graphics, and videos with your AI agent.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b0c10",

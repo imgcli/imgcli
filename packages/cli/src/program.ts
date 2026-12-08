@@ -29,7 +29,7 @@ export function createProgram(): Command {
 
   program
     .name("imgcli")
-    .description("Premium Visual Assets CLI for AI Agents — images, motion graphics, and videos")
+    .description("Premium Visual Assets CLI for AI Agents - images, motion graphics, and videos")
     .version(CLI_VERSION, "-v, --version", "Print imgcli version")
     .option("--json", "Force structured JSON output")
     .option("--human", "Force compact human-readable output")

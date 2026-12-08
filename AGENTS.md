@@ -5,7 +5,7 @@
 - Brand name: `Imgcli`
 - CLI command: `imgcli` (npm package: `@imgcli/cli`)
 - Website: `https://imgcli.com`
-- Tagline: `Premium Visual Assets for AI Agents` — `Create images, motion graphics, and videos with your AI agent.`
+- Tagline: `Premium Visual Assets for AI Agents` - `Create images, motion graphics, and videos with your AI agent.`
 - Copyright header: `Copyright (c) 2026 Ricky (Imgcli) <https://imgcli.com>`
 - Brand logo assets live in `brand/`.
 

@@ -20,4 +20,4 @@ imgcli skill install --target all
 
 ## License
 
-MIT — Copyright (c) 2026 Ricky (Imgcli) <https://imgcli.com>
+MIT - Copyright (c) 2026 Ricky (Imgcli) <https://imgcli.com>

@@ -28,7 +28,7 @@ export const GUIDES: GuideMeta[] = [
     title: "Generate Open Graph Images from the CLI Without Puppeteer",
     shortTitle: "OG Image CLI (No Puppeteer)",
     description:
-      "Render deterministic 1200×630 Open Graph PNG and WebP cards locally in ~180ms using Satori, bundled OFL fonts, and sharp — zero headless Chrome in CI.",
+      "Render deterministic 1200×630 Open Graph PNG and WebP cards locally in ~180ms using Satori, bundled OFL fonts, and sharp, with zero headless Chrome in CI.",
     readTime: "4 min",
     primaryQuery: "og image generator cli without puppeteer",
   },
